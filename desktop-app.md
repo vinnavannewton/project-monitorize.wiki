@@ -1,4 +1,4 @@
-Welcome to the project-monitorize wiki!
+Welcome to the project-monitorize desktop wiki!
 
 # Monitorize Linux Application
 
