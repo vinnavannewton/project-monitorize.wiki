@@ -55,7 +55,7 @@ KDE support requires Plasma 6.7+ which isn't avalable on debian/ubuntu yet
 sudo apt install -y kscreen
 ```
 
-### ---
+---
 
 ### ~~GNOME~~:
 
