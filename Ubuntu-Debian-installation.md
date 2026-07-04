@@ -25,6 +25,7 @@ sudo apt install -y \
   wireplumber \
   python3-dbus \
   python3-gi \
+  python3-dev \
   adb \
   python3-pip \
   python3-venv \
