@@ -66,7 +66,7 @@ sudo pacman -S --needed \
 
 ---
 
-## 🚀 Installation
+## 🚀 Installation:
 
 ```bash
 git clone https://github.com/vinnavannewton/ProjectMonitorize.git
