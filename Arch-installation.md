@@ -71,7 +71,7 @@ sudo pacman -S --needed \
 
 ```bash
 git clone https://github.com/vinnavannewton/project-monitorize.git
-cd ProjectMonitorize/linux
+cd project-monitorize/linux
 cd scripts
 chmod +x install.sh
 ./install.sh
