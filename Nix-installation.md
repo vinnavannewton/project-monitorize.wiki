@@ -31,7 +31,7 @@ Add the flake to your system configuration:
   };
 }
 ```
-Log out and back in, or reboot, so the group change takes 
+Log out and back in, or reboot, so the changes takes effect. 
 
 ### Install imperatively (any distro with Nix):
 
