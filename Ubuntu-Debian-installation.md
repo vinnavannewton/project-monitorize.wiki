@@ -49,7 +49,7 @@ Log out and back in or reboot for group change to take effect.
 
 ### ~~KDE Plasma~~:
 
-KDE support requires Plasma 6.7+ which isn't avalable on debian/ubuntu yet
+KDE support requires Plasma 6.7+ which isn't avaliable on debian/ubuntu yet
 
 ```bash
 sudo apt install -y kscreen
