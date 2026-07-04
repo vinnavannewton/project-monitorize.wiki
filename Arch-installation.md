@@ -4,6 +4,7 @@
 
 ```bash
 sudo pacman -S --needed \
+  base-devel \
   gstreamer \
   gst-plugins-base \
   gst-plugins-good \
