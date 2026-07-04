@@ -85,9 +85,7 @@ sudo apt install -y \
 
 ---
 
-## 🚀 Installation
-
-### 1. Desktop app:
+## 🚀 Installation:
 
 ```bash
 git clone https://github.com/vinnavannewton/ProjectMonitorize.git
@@ -102,15 +100,3 @@ Or run manually:
 ```bash
 ./venv/bin/python3 -m monitorize
 ```
-
-### 2. Android app:
-
-- Install the APK from the [Releases](https://github.com/vinnavannewton/project-monitorize/releases/latest) section.
-  
-Or build from source:
-  
-  ```bash
-  cd android
-  ./gradlew installDebug
-  adb shell am start -n com.example.monitorize/.MainActivity
-  ```
