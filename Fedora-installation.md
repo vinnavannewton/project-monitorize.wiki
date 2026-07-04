@@ -74,7 +74,7 @@ sudo dnf install -y \
 ## 🚀 Installation:
 
 ```bash
-git clone https://github.com/vinnavannewton/ProjectMonitorize.git
+git clone https://github.com/vinnavannewton/project-monitorize.git
 cd ProjectMonitorize/linux
 cd scripts
 chmod +x install.sh
