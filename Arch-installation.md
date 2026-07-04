@@ -25,8 +25,8 @@ sudo pacman -S --needed \
 echo 'KERNEL=="uinput", MODE="0660", GROUP="input"' | sudo tee /etc/udev/rules.d/99-uinput.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo usermod -aG input $USER
-# Log out and back in for group change to take effect
 ```
+Log out and back in or reboot for group change to take effect.
 
 ### Step 3 — Desktop-Specific (Arch)
 
