@@ -37,7 +37,7 @@ Log out and back in, or reboot, so the group change takes
 
 ```bash
 nix profile install github:vinnavannewton/ProjectMonitorize
-``
+```
 
 ### Desktop-Specific (NixOS):
 
