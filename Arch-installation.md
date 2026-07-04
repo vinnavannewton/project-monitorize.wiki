@@ -12,6 +12,7 @@ sudo pacman -S --needed \
   gst-plugin-pipewire \
   pipewire \
   wireplumber \
+  python \
   python-dbus \
   python-gobject \
   x264 \
