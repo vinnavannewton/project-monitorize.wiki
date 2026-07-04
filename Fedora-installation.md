@@ -20,6 +20,7 @@ sudo dnf install -y --skip-unavailable \
   pipewire-gstreamer \
   python3-dbus \
   python3-gobject \
+  python3-devel \
   android-tools
 ```
 
