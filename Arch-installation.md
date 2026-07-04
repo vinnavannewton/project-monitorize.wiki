@@ -68,8 +68,6 @@ sudo pacman -S --needed \
 
 ## 🚀 Installation
 
-### 1. Desktop app:
-
 ```bash
 git clone https://github.com/vinnavannewton/ProjectMonitorize.git
 cd ProjectMonitorize/linux
