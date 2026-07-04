@@ -88,8 +88,8 @@ sudo apt install -y \
 ## 🚀 Installation:
 
 ```bash
-git clone https://github.com/vinnavannewton/ProjectMonitorize.git
-cd ProjectMonitorize/linux
+git clone https://github.com/vinnavannewton/project-monitorize.git
+cd project-monitorize/linux
 cd scripts
 chmod +x install.sh
 ./install.sh
