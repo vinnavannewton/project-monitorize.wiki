@@ -10,7 +10,6 @@ nix run github:vinnavannewton/ProjectMonitorize
 ### Install on NixOS (declarative):
 
 Add the flake to your system configuration:
-
 ```nix
 # flake.nix
 {
@@ -32,7 +31,8 @@ Add the flake to your system configuration:
 }
 ```
 Log out and back in, or reboot, so the changes takes effect. 
-
+The NixOS module installs the app, creates the dedicated `monitorize-input` group, creates the udev rule for `/dev/uinput`, and loads the `uinput` kernel module.
+---
 ### Install imperatively (any distro with Nix):
 
 ```bash
