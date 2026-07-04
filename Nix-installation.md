@@ -4,7 +4,7 @@
 
 ```bash
 nix run github:vinnavannewton/ProjectMonitorize
-``
+```
 
 ### Install on NixOS (declarative):
 
