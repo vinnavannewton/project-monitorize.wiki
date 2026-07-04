@@ -1,4 +1,5 @@
 ## <img src="https://raw.githubusercontent.com/NixOS/nixos-artwork/master/logo/nix-snowflake-colours.svg" height="28" alt="NixOS"> NixOS / Nix (Flake)
+A Nix flake is included — all dependencies are handled automatically.
 
 ### Try without installing:
 
