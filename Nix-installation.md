@@ -29,7 +29,7 @@ Add the flake to your system configuration:
     };
   };
 }
-``
+```
 Log out and back in, or reboot, so the group change takes 
 
 ### Install imperatively (any distro with Nix):
