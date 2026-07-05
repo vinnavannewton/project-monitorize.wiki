@@ -29,7 +29,23 @@ sudo usermod -aG input $USER
 ```
 Log out and back in or reboot for group change to take effect.
 
-### Step 3 — Desktop-Specific (Arch)
+### Step 3 — Prevent Firewall Blocking Wi-Fi Mode:
+
+Arch does not enable a firewall by default. If you use UFW, allow Monitorize so Android can discover and connect to the desktop:
+
+```bash
+sudo ufw allow 5353/udp
+sudo ufw allow 7110/tcp
+sudo ufw allow 7113/udp
+```
+
+If you use third display, also allow:
+
+```bash
+sudo ufw allow 7114/tcp
+```
+
+### Step 4 — Desktop-Specific (Arch)
 
 ### KDE Plasma:
 

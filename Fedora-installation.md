@@ -33,7 +33,25 @@ sudo usermod -aG input $USER
 ```
 Log out and back in or reboot for group change to take effect.
 
-### Step 4 — Desktop-Specific (Fedora):
+### Step 4 — Prevent Firewall Blocking Wi-Fi Mode:
+
+Fedora commonly uses firewalld. Allow Monitorize so Android can discover and connect to the desktop:
+
+```bash
+sudo firewall-cmd --permanent --add-service=mdns
+sudo firewall-cmd --permanent --add-port=7110/tcp
+sudo firewall-cmd --permanent --add-port=7113/udp
+sudo firewall-cmd --reload
+```
+
+If you use third display, also allow:
+
+```bash
+sudo firewall-cmd --permanent --add-port=7114/tcp
+sudo firewall-cmd --reload
+```
+
+### Step 5 — Desktop-Specific (Fedora):
 
 ### KDE Plasma:
 

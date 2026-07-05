@@ -45,7 +45,23 @@ sudo usermod -aG input $USER
 ```
 Log out and back in or reboot for group change to take effect.
 
-### Step 4 — Desktop-Specific (Debian / Ubuntu)
+### Step 4 — Prevent Firewall Blocking Wi-Fi Mode:
+
+If UFW is enabled, allow Monitorize so Android can discover and connect to the desktop:
+
+```bash
+sudo ufw allow 5353/udp
+sudo ufw allow 7110/tcp
+sudo ufw allow 7113/udp
+```
+
+If you use third display, also allow:
+
+```bash
+sudo ufw allow 7114/tcp
+```
+
+### Step 5 — Desktop-Specific (Debian / Ubuntu)
 
 ### ~~KDE Plasma~~:
 

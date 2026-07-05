@@ -34,6 +34,26 @@ Log out and back in, or reboot, so the changes takes effect.
 
 The NixOS module installs the app, creates the dedicated `monitorize-input` group, creates the udev rule for `/dev/uinput`, and loads the `uinput` kernel module.
 
+### Prevent Firewall Blocking Wi-Fi Mode:
+
+Allow Monitorize so Android can discover and connect to the desktop:
+
+```nix
+networking.firewall = {
+  allowedTCPPorts = [ 7110 ];
+  allowedUDPPorts = [ 5353 7113 ];
+};
+```
+
+If you use third display, also allow TCP `7114`:
+
+```nix
+networking.firewall = {
+  allowedTCPPorts = [ 7110 7114 ];
+  allowedUDPPorts = [ 5353 7113 ];
+};
+```
+
 ---
 
 ### Install imperatively (any distro with Nix):
