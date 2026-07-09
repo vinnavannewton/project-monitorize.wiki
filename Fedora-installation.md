@@ -2,11 +2,11 @@
 
 ## Index
 
-- [Copr Recommended](#copr-recommended)
-- [Download RPM](#download-rpm)
-- [Manual Install](#manual-install)
+- [Method 1: Copr Recommended](#method-1-copr-recommended)
+- [Method 2: Download RPM](#method-2-download-rpm)
+- [Method 3: Manual Install](#method-3-manual-install)
 
-## Copr Recommended
+## Method 1: Copr Recommended
 
 ```bash
 sudo dnf install dnf-plugins-core
@@ -32,7 +32,7 @@ sudo firewall-cmd --reload
 
 Then log out and log back in.
 
-## Download RPM
+## Method 2: Download RPM
 
 Download the latest desktop `noarch.rpm` from the GitHub Releases page, then install it:
 
@@ -46,29 +46,21 @@ For touch/stylus input:
 sudo usermod -aG monitorize "$USER"
 ```
 
-Then log out and log back in.
-
-### Wi-Fi Firewall
-
 If you use Wi-Fi mode, allow Monitorize through firewalld:
 
 ```bash
 sudo firewall-cmd --permanent --add-service=mdns
 sudo firewall-cmd --permanent --add-port=7110/tcp
 sudo firewall-cmd --permanent --add-port=7113/udp
-sudo firewall-cmd --reload
-```
-
-If you use third display, also allow:
-
-```bash
 sudo firewall-cmd --permanent --add-port=7114/tcp
 sudo firewall-cmd --reload
 ```
 
-USB mode does not need firewall changes.
 
-## Manual Install
+
+Then log out and log back in.
+
+## Method 3: Manual Install
 
 ### Step 1 — Enable RPM Fusion:
 
