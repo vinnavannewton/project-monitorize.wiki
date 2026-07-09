@@ -1,5 +1,75 @@
 ## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Fedora_icon_(2021).svg/960px-Fedora_icon_(2021).svg.png" height="28" alt="Fedora"> Fedora
 
+## Index
+
+- [Copr Recommended](#copr-recommended)
+- [Download RPM](#download-rpm)
+- [Manual Install](#manual-install)
+
+## Copr Recommended
+
+```bash
+sudo dnf install dnf-plugins-core
+sudo dnf copr enable vinnavannewton/monitorize
+sudo dnf install monitorize
+```
+
+For touch/stylus input:
+
+```bash
+sudo usermod -aG monitorize "$USER"
+```
+
+If you use Wi-Fi mode, allow Monitorize through firewalld:
+
+```bash
+sudo firewall-cmd --permanent --add-service=mdns
+sudo firewall-cmd --permanent --add-port=7110/tcp
+sudo firewall-cmd --permanent --add-port=7113/udp
+sudo firewall-cmd --permanent --add-port=7114/tcp
+sudo firewall-cmd --reload
+```
+
+Then log out and log back in.
+
+## Download RPM
+
+Download the latest desktop `noarch.rpm` from the GitHub Releases page, then install it:
+
+```bash
+sudo dnf install ./monitorize-*.noarch.rpm
+```
+
+For touch/stylus input:
+
+```bash
+sudo usermod -aG monitorize "$USER"
+```
+
+Then log out and log back in.
+
+### Wi-Fi Firewall
+
+If you use Wi-Fi mode, allow Monitorize through firewalld:
+
+```bash
+sudo firewall-cmd --permanent --add-service=mdns
+sudo firewall-cmd --permanent --add-port=7110/tcp
+sudo firewall-cmd --permanent --add-port=7113/udp
+sudo firewall-cmd --reload
+```
+
+If you use third display, also allow:
+
+```bash
+sudo firewall-cmd --permanent --add-port=7114/tcp
+sudo firewall-cmd --reload
+```
+
+USB mode does not need firewall changes.
+
+## Manual Install
+
 ### Step 1 — Enable RPM Fusion:
 
 ```bash
@@ -31,6 +101,7 @@ echo 'KERNEL=="uinput", MODE="0660", GROUP="input"' | sudo tee /etc/udev/rules.d
 sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo usermod -aG input $USER
 ```
+
 Log out and back in or reboot for group change to take effect.
 
 ### Step 4 — Prevent Firewall Blocking Wi-Fi Mode:
