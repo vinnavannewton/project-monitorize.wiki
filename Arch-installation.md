@@ -10,12 +10,20 @@ sudo pacman -S --needed \
   gst-plugins-good \
   gst-plugins-bad \
   gst-plugins-ugly \
+  gst-libav \
   gst-plugin-pipewire \
   pipewire \
   wireplumber \
   python \
+  python-cryptography \
   python-dbus \
+  python-evdev \
   python-gobject \
+  python-pip \
+  python-pyqt6 \
+  python-zeroconf \
+  qt6-declarative \
+  wayland \
   x264 \
   android-tools
 ```
@@ -39,10 +47,11 @@ sudo ufw allow 7110/tcp
 sudo ufw allow 7113/udp
 ```
 
-If you use third display, also allow:
+If you use an additional display, also allow its video and input ports:
 
 ```bash
 sudo ufw allow 7114/tcp
+sudo ufw allow 7117/udp
 ```
 
 ### Step 4 — Desktop-Specific (Arch)

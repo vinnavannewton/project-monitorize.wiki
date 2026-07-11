@@ -8,64 +8,45 @@
 
 ## Method 1: Copr Recommended
 
+Monitorize uses RPM Fusion's `x264enc` encoder and `avdec_h264` decoder. Enable
+RPM Fusion first:
+
+```bash
+sudo dnf install \
+  https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+```
+
+Then install Monitorize:
+
 ```bash
 sudo dnf install dnf-plugins-core
 sudo dnf copr enable vinnavannewton/monitorize
 sudo dnf install monitorize
 ```
 
-For touch/stylus input:
-
-```bash
-sudo usermod -aG monitorize "$USER"
-```
-
-If you use Wi-Fi mode, allow Monitorize through firewalld:
-
-```bash
-sudo firewall-cmd --permanent --add-service=mdns
-sudo firewall-cmd --permanent --add-port=7110/tcp
-sudo firewall-cmd --permanent --add-port=7113/udp
-sudo firewall-cmd --permanent --add-port=7114/tcp
-sudo firewall-cmd --reload
-```
-
-Then log out and log back in.
+The RPM installs all application dependencies, grants the active desktop
+session access to touch/stylus input, and configures firewalld for Monitorize.
+No group or port commands are needed.
 
 ## Method 2: Download RPM
 
-Download the latest desktop `noarch.rpm` from the GitHub Releases page, then install it:
+Enable RPM Fusion using the command above. Download the latest desktop
+`x86_64.rpm` from the GitHub Releases page, then install it:
 
 ```bash
-sudo dnf install ./monitorize-*.noarch.rpm
+sudo dnf install ./monitorize-*.x86_64.rpm
 ```
 
-For touch/stylus input:
-
-```bash
-sudo usermod -aG monitorize "$USER"
-```
-
-If you use Wi-Fi mode, allow Monitorize through firewalld:
-
-```bash
-sudo firewall-cmd --permanent --add-service=mdns
-sudo firewall-cmd --permanent --add-port=7110/tcp
-sudo firewall-cmd --permanent --add-port=7113/udp
-sudo firewall-cmd --permanent --add-port=7114/tcp
-sudo firewall-cmd --reload
-```
-
-
-
-Then log out and log back in.
+The downloaded RPM provides the same automatic dependencies, input permission,
+and firewall setup as the Copr package.
 
 ## Method 3: Manual Install
 
 ### Step 1 — Enable RPM Fusion:
 
 ```bash
-bash -c 'sudo dnf install -y https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm'
+sudo dnf install -y \
+  https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
 ```
 
 ### Step 2 — Install Core Dependencies:
@@ -75,11 +56,13 @@ sudo dnf install -y --skip-unavailable \
   gstreamer1 \
   gstreamer1-plugins-base \
   gstreamer1-plugins-bad-free \
-  gstreamer1-plugins-bad-freeworld \
   gstreamer1-plugins-ugly \
   gstreamer1-plugin-libav \
   pipewire \
   pipewire-gstreamer \
+  gcc \
+  pkgconf-pkg-config \
+  wayland-devel \
   python3-dbus \
   python3-gobject \
   python3-devel \
@@ -104,10 +87,11 @@ Fedora commonly uses firewalld. Allow Monitorize so Android can discover and con
 sudo firewall-cmd --permanent --add-service=mdns
 sudo firewall-cmd --permanent --add-port=7110/tcp
 sudo firewall-cmd --permanent --add-port=7113/udp
+sudo firewall-cmd --permanent --add-port=7117/udp
 sudo firewall-cmd --reload
 ```
 
-If you use third display, also allow:
+If you use an additional display, also allow its video port:
 
 ```bash
 sudo firewall-cmd --permanent --add-port=7114/tcp
