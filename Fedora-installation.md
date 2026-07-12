@@ -2,45 +2,10 @@
 
 ## Index
 
-- [Method 1: Copr Recommended](#method-1-copr-recommended)
-- [Method 2: Download RPM](#method-2-download-rpm)
-- [Method 3: Manual Install](#method-3-manual-install)
+- [Method 1: Manual Install Recommended](#method-3-manual-install)
 
-## Method 1: Copr Recommended
 
-Monitorize uses RPM Fusion's `x264enc` encoder and `avdec_h264` decoder. Enable
-RPM Fusion first:
-
-```bash
-sudo dnf install \
-  https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
-```
-
-Then install Monitorize:
-
-```bash
-sudo dnf install dnf-plugins-core
-sudo dnf copr enable vinnavannewton/monitorize
-sudo dnf install monitorize
-```
-
-The RPM installs all application dependencies, grants the active desktop
-session access to touch/stylus input, and configures firewalld for Monitorize.
-No group or port commands are needed.
-
-## Method 2: Download RPM
-
-Enable RPM Fusion using the command above. Download the latest desktop
-`x86_64.rpm` from the GitHub Releases page, then install it:
-
-```bash
-sudo dnf install ./monitorize-*.x86_64.rpm
-```
-
-The downloaded RPM provides the same automatic dependencies, input permission,
-and firewall setup as the Copr package.
-
-## Method 3: Manual Install
+## Method 3: Manual Install Recommended
 
 ### Step 1 — Enable RPM Fusion:
 
