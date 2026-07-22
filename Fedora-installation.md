@@ -5,7 +5,7 @@
 - [Method 1: Manual Install Recommended](#method-3-manual-install)
 
 
-## Method 3: Manual Install Recommended
+## Method 1: Manual Install Recommended
 
 ### Step 1 — Enable RPM Fusion:
 
