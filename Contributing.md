@@ -11,4 +11,4 @@ All development work should go through the `testing` branch first.
 
 ---
 
-for any queries join the [Discord](https://discord.gg/wQtUasFEm)
+for any queries join the [Discord](https://discord.gg/S37juqD5Fe)
