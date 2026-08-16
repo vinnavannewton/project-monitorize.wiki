@@ -5,6 +5,9 @@
 ```bash
 sudo pacman -S --needed \
   base-devel \
+  git \
+  gcc \
+  pkgconf \
   gstreamer \
   gst-plugins-base \
   gst-plugins-good \
@@ -20,12 +23,21 @@ sudo pacman -S --needed \
   python-evdev \
   python-gobject \
   python-pip \
+  python-virtualenv \
   python-pyqt6 \
   python-zeroconf \
   qt6-declarative \
+  qt6-svg \
   wayland \
+  wayland-protocols \
   x264 \
   android-tools
+```
+
+*(Optional)* Install Sunshine if using the Sunshine / Moonlight GameStream backend:
+
+```bash
+sudo pacman -S --needed sunshine
 ```
 
 ### Step 2 — Input Permission:
@@ -45,13 +57,10 @@ Arch does not enable a firewall by default. If you use UFW, allow Monitorize so 
 sudo ufw allow 5353/udp
 sudo ufw allow 7110/tcp
 sudo ufw allow 7113/udp
-```
-
-If you use an additional display, also allow its video and input ports:
-
-```bash
 sudo ufw allow 7114/tcp
 sudo ufw allow 7117/udp
+sudo ufw allow 48989/tcp
+sudo ufw allow 48998:49010/udp
 ```
 
 ### Step 4 — Desktop-Specific (Arch)
@@ -67,6 +76,8 @@ sudo pacman -S --needed kscreen
 ---
 
 ### GNOME:
+
+GNOME support requires GNOME 50+
 
 No extra packages needed. However, you **must** disable Mutter hardware cursor rendering so the cursor is visible on the virtual monitor stream.
 
@@ -96,8 +107,7 @@ sudo pacman -S --needed \
 
 ```bash
 git clone https://github.com/vinnavannewton/project-monitorize.git
-cd project-monitorize/linux
-cd scripts
+cd project-monitorize/linux/scripts
 chmod +x install.sh
 ./install.sh
 ```
@@ -105,5 +115,6 @@ chmod +x install.sh
 Or run manually:
 
 ```bash
+cd project-monitorize/linux
 ./venv/bin/python3 -m monitorize
 ```

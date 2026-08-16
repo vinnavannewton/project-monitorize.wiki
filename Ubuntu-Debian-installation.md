@@ -12,6 +12,11 @@ sudo apt update
 
 ```bash
 sudo apt install -y \
+  build-essential \
+  pkg-config \
+  libwayland-dev \
+  wayland-protocols \
+  git \
   gstreamer1.0-tools \
   gstreamer1.0-plugins-base \
   gstreamer1.0-plugins-good \
@@ -29,11 +34,23 @@ sudo apt install -y \
   adb \
   python3-pip \
   python3-venv \
+  python3-pyqt6 \
+  qml6-module-qtquick \
+  qml6-module-qtquick-controls \
+  qml6-module-qtquick-layouts \
+  qml6-module-qtquick-window \
+  qml6-module-qtquick-templates \
   qt6-base-dev \
   libxkbcommon0 \
   psmisc \
   liboeffis1 \
   liboeffis-dev
+```
+
+*(Optional)* Install Sunshine if using the Sunshine / Moonlight GameStream backend:
+
+```bash
+sudo apt install -y sunshine
 ```
 
 ### Step 3 — Input Permission:
@@ -53,19 +70,17 @@ If UFW is enabled, allow Monitorize so Android can discover and connect to the d
 sudo ufw allow 5353/udp
 sudo ufw allow 7110/tcp
 sudo ufw allow 7113/udp
-```
-
-If you use third display, also allow:
-
-```bash
 sudo ufw allow 7114/tcp
+sudo ufw allow 7117/udp
+sudo ufw allow 48989/tcp
+sudo ufw allow 48998:49010/udp
 ```
 
 ### Step 5 — Desktop-Specific (Debian / Ubuntu)
 
 ### ~~KDE Plasma~~:
 
-KDE support requires Plasma 6.7+ which isn't avaliable on debian/ubuntu yet
+KDE support requires Plasma 6.7+ which isn't available on debian/ubuntu yet
 
 ```bash
 sudo apt install -y kscreen
@@ -105,8 +120,7 @@ sudo apt install -y \
 
 ```bash
 git clone https://github.com/vinnavannewton/project-monitorize.git
-cd project-monitorize/linux
-cd scripts
+cd project-monitorize/linux/scripts
 chmod +x install.sh
 ./install.sh
 ```
@@ -114,5 +128,6 @@ chmod +x install.sh
 Or run manually:
 
 ```bash
+cd project-monitorize/linux
 ./venv/bin/python3 -m monitorize
 ```

@@ -2,7 +2,7 @@
 
 ## Index
 
-- [Method 1: Manual Install Recommended](#method-3-manual-install)
+- [Method 1: Manual Install Recommended](#method-1-manual-install-recommended)
 
 
 ## Method 1: Manual Install Recommended
@@ -20,18 +20,36 @@ sudo dnf install -y \
 sudo dnf install -y --skip-unavailable \
   gstreamer1 \
   gstreamer1-plugins-base \
+  gstreamer1-plugins-good \
   gstreamer1-plugins-bad-free \
-  gstreamer1-plugins-ugly \
+  gstreamer1-plugins-ugly-free \
+  gstreamer1-plugin-openh264 \
   gstreamer1-plugin-libav \
+  gstreamer1-vaapi \
   pipewire \
   pipewire-gstreamer \
   gcc \
+  gcc-c++ \
   pkgconf-pkg-config \
   wayland-devel \
+  wayland-utils \
+  python3 \
   python3-dbus \
   python3-gobject \
   python3-devel \
+  python3-pip \
+  python3-virtualenv \
+  python3-pyqt6 \
+  qt6-qtdeclarative \
+  qt6-qtquickcontrols2 \
+  qt6-qtsvg \
   android-tools
+```
+
+*(Optional)* Install Sunshine if using the Sunshine / Moonlight GameStream backend:
+
+```bash
+sudo dnf install -y sunshine
 ```
 
 ### Step 3 — Input Permission:
@@ -52,14 +70,10 @@ Fedora commonly uses firewalld. Allow Monitorize so Android can discover and con
 sudo firewall-cmd --permanent --add-service=mdns
 sudo firewall-cmd --permanent --add-port=7110/tcp
 sudo firewall-cmd --permanent --add-port=7113/udp
-sudo firewall-cmd --permanent --add-port=7117/udp
-sudo firewall-cmd --reload
-```
-
-If you use an additional display, also allow its video port:
-
-```bash
 sudo firewall-cmd --permanent --add-port=7114/tcp
+sudo firewall-cmd --permanent --add-port=7117/udp
+sudo firewall-cmd --permanent --add-port=48989/tcp
+sudo firewall-cmd --permanent --add-port=48998-49010/udp
 sudo firewall-cmd --reload
 ```
 
@@ -76,6 +90,8 @@ sudo dnf install -y kscreen
 ---
 
 ### GNOME:
+
+GNOME support requires GNOME 50+
 
 No extra packages needed. However, you **must** disable Mutter hardware cursor rendering so the cursor is visible on the virtual monitor stream.
 
@@ -105,8 +121,7 @@ sudo dnf install -y \
 
 ```bash
 git clone https://github.com/vinnavannewton/project-monitorize.git
-cd project-monitorize/linux
-cd scripts
+cd project-monitorize/linux/scripts
 chmod +x install.sh
 ./install.sh
 ```
@@ -114,5 +129,6 @@ chmod +x install.sh
 Or run manually:
 
 ```bash
+cd project-monitorize/linux
 ./venv/bin/python3 -m monitorize
 ```

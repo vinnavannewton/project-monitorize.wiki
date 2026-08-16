@@ -4,7 +4,7 @@ A Nix flake is included — all dependencies are handled automatically.
 ### Try without installing:
 
 ```bash
-nix run github:vinnavannewton/ProjectMonitorize
+nix run github:vinnavannewton/project-monitorize
 ```
 
 ### Install on NixOS (declarative):
@@ -13,7 +13,7 @@ Add the flake to your system configuration:
 ```nix
 # flake.nix
 {
-  inputs.monitorize.url = "github:vinnavannewton/ProjectMonitorize";
+  inputs.monitorize.url = "github:vinnavannewton/project-monitorize";
 
   outputs = { nixpkgs, monitorize, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
@@ -21,6 +21,9 @@ Add the flake to your system configuration:
         monitorize.nixosModules.default
         {
           programs.monitorize.enable = true;
+
+          # Automatically opens firewall ports for streaming (default: true)
+          # programs.monitorize.openFirewall = true;
 
           # Replace <yourname> with your Linux username.
           users.users.<yourname>.extraGroups = [ "monitorize-input" ];
@@ -30,27 +33,19 @@ Add the flake to your system configuration:
   };
 }
 ```
-Log out and back in, or reboot, so the changes takes effect.
+Log out and back in, or reboot, so the changes take effect.
 
-The NixOS module installs the app, creates the dedicated `monitorize-input` group, creates the udev rule for `/dev/uinput`, and loads the `uinput` kernel module.
+The NixOS module installs the app, creates the dedicated `monitorize-input` group, creates the udev rule for `/dev/uinput`, loads the `uinput` kernel module, and opens the firewall ports.
 
-### Prevent Firewall Blocking Wi-Fi Mode:
+### Prevent Firewall Blocking Wi-Fi Mode (Manual / Non-Module):
 
-Allow Monitorize so Android can discover and connect to the desktop:
-
-```nix
-networking.firewall = {
-  allowedTCPPorts = [ 7110 ];
-  allowedUDPPorts = [ 5353 7113 ];
-};
-```
-
-If you use third display, also allow TCP `7114`:
+If not using `programs.monitorize.openFirewall`, allow the ports manually in `configuration.nix`:
 
 ```nix
 networking.firewall = {
-  allowedTCPPorts = [ 7110 7114 ];
-  allowedUDPPorts = [ 5353 7113 ];
+  allowedTCPPorts = [ 7110 7114 48989 ];
+  allowedUDPPorts = [ 5353 7113 7117 ];
+  allowedUDPPortRanges = [ { from = 48998; to = 49010; } ];
 };
 ```
 
@@ -59,7 +54,7 @@ networking.firewall = {
 ### Install imperatively (any distro with Nix):
 
 ```bash
-nix profile install github:vinnavannewton/ProjectMonitorize
+nix profile install github:vinnavannewton/project-monitorize
 ```
 
 ### Desktop-Specific (NixOS):
