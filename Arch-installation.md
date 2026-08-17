@@ -6,6 +6,7 @@
 sudo pacman -S --needed \
   base-devel \
   git \
+  cmake \
   gcc \
   pkgconf \
   gstreamer \
@@ -34,17 +35,13 @@ sudo pacman -S --needed \
   android-tools
 ```
 
-*(Optional)* Install Sunshine if using the Sunshine / Moonlight GameStream backend:
-
-```bash
-sudo pacman -S --needed sunshine
-```
-
 ### Step 2 — Input Permission:
 
 ```bash
 echo 'KERNEL=="uinput", MODE="0660", GROUP="input"' | sudo tee /etc/udev/rules.d/99-uinput.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
+sudo modprobe uinput
+echo uinput | sudo tee /etc/modules-load.d/uinput.conf
 sudo usermod -aG input $USER
 ```
 Log out and back in or reboot for group change to take effect.
@@ -61,6 +58,8 @@ sudo ufw allow 7114/tcp
 sudo ufw allow 7117/udp
 sudo ufw allow 48989/tcp
 sudo ufw allow 48998:49010/udp
+sudo ufw allow 49089/tcp
+sudo ufw allow 49098:49110/udp
 ```
 
 ### Step 4 — Desktop-Specific (Arch)

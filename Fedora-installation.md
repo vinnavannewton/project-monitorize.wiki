@@ -18,6 +18,8 @@ sudo dnf install -y \
 
 ```bash
 sudo dnf install -y --skip-unavailable \
+  git \
+  cmake \
   gstreamer1 \
   gstreamer1-plugins-base \
   gstreamer1-plugins-good \
@@ -46,17 +48,13 @@ sudo dnf install -y --skip-unavailable \
   android-tools
 ```
 
-*(Optional)* Install Sunshine if using the Sunshine / Moonlight GameStream backend:
-
-```bash
-sudo dnf install -y sunshine
-```
-
 ### Step 3 — Input Permission:
 
 ```bash
 echo 'KERNEL=="uinput", MODE="0660", GROUP="input"' | sudo tee /etc/udev/rules.d/99-uinput.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
+sudo modprobe uinput
+echo uinput | sudo tee /etc/modules-load.d/uinput.conf
 sudo usermod -aG input $USER
 ```
 
@@ -74,6 +72,8 @@ sudo firewall-cmd --permanent --add-port=7114/tcp
 sudo firewall-cmd --permanent --add-port=7117/udp
 sudo firewall-cmd --permanent --add-port=48989/tcp
 sudo firewall-cmd --permanent --add-port=48998-49010/udp
+sudo firewall-cmd --permanent --add-port=49089/tcp
+sudo firewall-cmd --permanent --add-port=49098-49110/udp
 sudo firewall-cmd --reload
 ```
 
