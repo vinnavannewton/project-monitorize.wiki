@@ -5,10 +5,32 @@
 ```bash
 sudo pacman -S --needed \
   base-devel \
-  git \
   cmake \
   gcc \
   pkgconf \
+  git \
+  openssl \
+  opus \
+  pipewire \
+  glib2 \
+  wayland \
+  wayland-protocols \
+  mesa \
+  libdrm \
+  libva \
+  libvdpau \
+  libpulse \
+  libcap \
+  libevdev \
+  curl \
+  miniupnpc \
+  boost \
+  glslang \
+  libx11 \
+  libxfixes \
+  libxrandr \
+  libxtst \
+  libxi \
   gstreamer \
   gst-plugins-base \
   gst-plugins-good \
@@ -16,9 +38,9 @@ sudo pacman -S --needed \
   gst-plugins-ugly \
   gst-libav \
   gst-plugin-pipewire \
-  pipewire \
   wireplumber \
   python \
+  python-jinja \
   python-cryptography \
   python-dbus \
   python-evdev \
@@ -27,24 +49,8 @@ sudo pacman -S --needed \
   python-virtualenv \
   python-pyqt6 \
   python-zeroconf \
-  cmake \
-  gcc \
-  pkgconf \
-  openssl \
-  opus \
-  curl \
-  miniupnpc \
-  boost \
-  libevdev \
-  libva \
-  libvdpau \
-  libpulse \
-  libdrm \
-  libcap \
-  glslang \
-  python-jinja \
-  wayland \
-  wayland-protocols \
+  qt6-declarative \
+  qt6-svg \
   x264 \
   android-tools
 ```

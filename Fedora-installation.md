@@ -18,6 +18,32 @@ bash -c 'sudo dnf install -y https://download1.rpmfusion.org/free/fedora/rpmfusi
 sudo dnf install -y --skip-unavailable \
   git \
   cmake \
+  gcc \
+  gcc-c++ \
+  pkgconf-pkg-config \
+  openssl-devel \
+  opus-devel \
+  pipewire-devel \
+  glib2-devel \
+  wayland-devel \
+  wayland-utils \
+  wayland-protocols-devel \
+  mesa-libgbm-devel \
+  libdrm-devel \
+  libva-devel \
+  libvdpau-devel \
+  pulseaudio-libs-devel \
+  libcap-devel \
+  libevdev-devel \
+  libcurl-devel \
+  miniupnpc-devel \
+  boost-devel \
+  glslang \
+  libX11-devel \
+  libXfixes-devel \
+  libXrandr-devel \
+  libXtst-devel \
+  libXi-devel \
   gstreamer1 \
   gstreamer1-plugins-base \
   gstreamer1-plugins-good \
@@ -28,23 +54,6 @@ sudo dnf install -y --skip-unavailable \
   gstreamer1-vaapi \
   pipewire \
   pipewire-gstreamer \
-  gcc \
-  gcc-c++ \
-  pkgconf-pkg-config \
-  wayland-devel \
-  wayland-utils \
-  openssl-devel \
-  opus-devel \
-  libcurl-devel \
-  miniupnpc-devel \
-  boost-devel \
-  libevdev-devel \
-  libva-devel \
-  libvdpau-devel \
-  pulseaudio-libs-devel \
-  libdrm-devel \
-  libcap-devel \
-  glslang \
   python3 \
   python3-jinja2 \
   python3-dbus \

@@ -15,22 +15,30 @@ sudo apt install -y \
   build-essential \
   cmake \
   pkg-config \
-  libwayland-dev \
-  wayland-protocols \
+  git \
   libssl-dev \
   libopus-dev \
-  libcurl4-openssl-dev \
-  libminiupnpc-dev \
-  libboost-all-dev \
-  libevdev-dev \
+  libpipewire-0.3-dev \
+  libglib2.0-dev \
+  libwayland-dev \
+  wayland-protocols \
+  libgbm-dev \
+  libdrm-dev \
   libva-dev \
   libvdpau-dev \
   libpulse-dev \
-  libdrm-dev \
   libcap-dev \
+  libevdev-dev \
+  libcurl4-openssl-dev \
+  libminiupnpc-dev \
+  libboost-all-dev \
   glslang-tools \
+  libx11-dev \
+  libxfixes-dev \
+  libxrandr-dev \
+  libxtst-dev \
+  libxi-dev \
   python3-jinja2 \
-  git \
   gstreamer1.0-tools \
   gstreamer1.0-plugins-base \
   gstreamer1.0-plugins-good \
