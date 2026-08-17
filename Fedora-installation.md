@@ -4,14 +4,12 @@
 
 - [Method 1: Manual Install Recommended](#method-1-manual-install-recommended)
 
-
 ## Method 1: Manual Install Recommended
 
 ### Step 1 — Enable RPM Fusion:
 
 ```bash
-sudo dnf install -y \
-  https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+bash -c 'sudo dnf install -y https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm'
 ```
 
 ### Step 2 — Install Core Dependencies:
