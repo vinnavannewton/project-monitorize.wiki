@@ -32,6 +32,7 @@ sudo apt install -y \
   libcurl4-openssl-dev \
   libminiupnpc-dev \
   libboost-all-dev \
+  libnuma-dev \
   glslang-tools \
   libx11-dev \
   libxfixes-dev \

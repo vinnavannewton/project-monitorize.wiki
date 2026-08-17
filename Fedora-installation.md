@@ -38,6 +38,7 @@ sudo dnf install -y --skip-unavailable \
   libcurl-devel \
   miniupnpc-devel \
   boost-devel \
+  numactl-devel \
   glslang \
   libX11-devel \
   libXfixes-devel \

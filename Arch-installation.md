@@ -25,6 +25,7 @@ sudo pacman -S --needed \
   curl \
   miniupnpc \
   boost \
+  numactl \
   glslang \
   libx11 \
   libxfixes \
