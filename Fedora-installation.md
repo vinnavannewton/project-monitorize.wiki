@@ -34,6 +34,7 @@ sudo dnf install -y --skip-unavailable \
   wayland-devel \
   wayland-utils \
   openssl-devel \
+  opus-devel \
   libcurl-devel \
   miniupnpc-devel \
   boost-devel \
@@ -44,6 +45,7 @@ sudo dnf install -y --skip-unavailable \
   libdrm-devel \
   libcap-devel \
   python3 \
+  python3-jinja2 \
   python3-dbus \
   python3-gobject \
   python3-devel \

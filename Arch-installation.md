@@ -31,6 +31,7 @@ sudo pacman -S --needed \
   gcc \
   pkgconf \
   openssl \
+  opus \
   curl \
   miniupnpc \
   boost \
@@ -40,6 +41,7 @@ sudo pacman -S --needed \
   libpulse \
   libdrm \
   libcap \
+  python-jinja \
   wayland \
   wayland-protocols \
   x264 \
