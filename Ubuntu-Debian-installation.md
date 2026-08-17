@@ -17,6 +17,16 @@ sudo apt install -y \
   pkg-config \
   libwayland-dev \
   wayland-protocols \
+  libssl-dev \
+  libcurl4-openssl-dev \
+  libminiupnpc-dev \
+  libboost-all-dev \
+  libevdev-dev \
+  libva-dev \
+  libvdpau-dev \
+  libpulse-dev \
+  libdrm-dev \
+  libcap-dev \
   git \
   gstreamer1.0-tools \
   gstreamer1.0-plugins-base \

@@ -33,6 +33,16 @@ sudo dnf install -y --skip-unavailable \
   pkgconf-pkg-config \
   wayland-devel \
   wayland-utils \
+  openssl-devel \
+  libcurl-devel \
+  miniupnpc-devel \
+  boost-devel \
+  libevdev-devel \
+  libva-devel \
+  libvdpau-devel \
+  pulseaudio-libs-devel \
+  libdrm-devel \
+  libcap-devel \
   python3 \
   python3-dbus \
   python3-gobject \

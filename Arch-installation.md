@@ -27,8 +27,19 @@ sudo pacman -S --needed \
   python-virtualenv \
   python-pyqt6 \
   python-zeroconf \
-  qt6-declarative \
-  qt6-svg \
+  cmake \
+  gcc \
+  pkgconf \
+  openssl \
+  curl \
+  miniupnpc \
+  boost \
+  libevdev \
+  libva \
+  libvdpau \
+  libpulse \
+  libdrm \
+  libcap \
   wayland \
   wayland-protocols \
   x264 \
