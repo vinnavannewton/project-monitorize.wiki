@@ -44,6 +44,7 @@ sudo dnf install -y --skip-unavailable \
   pulseaudio-libs-devel \
   libdrm-devel \
   libcap-devel \
+  glslang \
   python3 \
   python3-jinja2 \
   python3-dbus \

@@ -41,6 +41,7 @@ sudo pacman -S --needed \
   libpulse \
   libdrm \
   libcap \
+  glslang \
   python-jinja \
   wayland \
   wayland-protocols \

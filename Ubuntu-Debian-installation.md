@@ -28,6 +28,7 @@ sudo apt install -y \
   libpulse-dev \
   libdrm-dev \
   libcap-dev \
+  glslang-tools \
   python3-jinja2 \
   git \
   gstreamer1.0-tools \
