@@ -68,9 +68,11 @@ sudo ufw allow 7110/tcp
 sudo ufw allow 7113/udp
 sudo ufw allow 7114/tcp
 sudo ufw allow 7117/udp
-sudo ufw allow 48989/tcp
-sudo ufw allow 48998:49010/udp
+sudo ufw allow 47989/tcp
+sudo ufw allow 47990/tcp
+sudo ufw allow 47998:48010/udp
 sudo ufw allow 49089/tcp
+sudo ufw allow 49090/tcp
 sudo ufw allow 49098:49110/udp
 ```
 
@@ -117,7 +119,7 @@ sudo apt install -y \
 ## 🚀 Installation:
 
 ```bash
-git clone https://github.com/vinnavannewton/project-monitorize.git
+git clone --recursive https://github.com/vinnavannewton/project-monitorize.git
 cd project-monitorize/linux/scripts
 chmod +x install.sh
 ./install.sh

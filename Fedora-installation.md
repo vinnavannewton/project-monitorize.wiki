@@ -68,9 +68,11 @@ sudo firewall-cmd --permanent --add-port=7110/tcp
 sudo firewall-cmd --permanent --add-port=7113/udp
 sudo firewall-cmd --permanent --add-port=7114/tcp
 sudo firewall-cmd --permanent --add-port=7117/udp
-sudo firewall-cmd --permanent --add-port=48989/tcp
-sudo firewall-cmd --permanent --add-port=48998-49010/udp
+sudo firewall-cmd --permanent --add-port=47989/tcp
+sudo firewall-cmd --permanent --add-port=47990/tcp
+sudo firewall-cmd --permanent --add-port=47998-48010/udp
 sudo firewall-cmd --permanent --add-port=49089/tcp
+sudo firewall-cmd --permanent --add-port=49090/tcp
 sudo firewall-cmd --permanent --add-port=49098-49110/udp
 sudo firewall-cmd --reload
 ```
@@ -118,7 +120,7 @@ sudo dnf install -y \
 ## 🚀 Installation:
 
 ```bash
-git clone https://github.com/vinnavannewton/project-monitorize.git
+git clone --recursive https://github.com/vinnavannewton/project-monitorize.git
 cd project-monitorize/linux/scripts
 chmod +x install.sh
 ./install.sh
