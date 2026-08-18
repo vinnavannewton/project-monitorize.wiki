@@ -52,6 +52,7 @@ sudo pacman -S --needed \
   python-zeroconf \
   qt6-declarative \
   qt6-svg \
+  qt6-wayland \
   x264 \
   android-tools
 ```
@@ -127,6 +128,20 @@ sudo pacman -S --needed \
 
 ## 🚀 Installation:
 
+### Option A — From Pre-built Release Tarball (Recommended):
+
+1. Download the latest `monitorize-*-linux-x86_64.tar.gz` from Releases.
+2. Extract and run the installer:
+
+```bash
+tar -xzf monitorize-*-linux-x86_64.tar.gz
+cd monitorize-*-linux-x86_64
+chmod +x install.sh
+./install.sh
+```
+
+### Option B — Build & Install from Source (Git):
+
 ```bash
 git clone --recursive https://github.com/vinnavannewton/project-monitorize.git
 cd project-monitorize/linux/scripts
@@ -134,7 +149,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Or run manually:
+Or run directly without desktop integration:
 
 ```bash
 cd project-monitorize/linux

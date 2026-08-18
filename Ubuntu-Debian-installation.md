@@ -58,13 +58,16 @@ sudo apt install -y \
   python3-pip \
   python3-venv \
   python3-pyqt6 \
+  python3-cryptography \
   libqt6svg6 \
+  libqt6waylandclient6 \
   qml6-module-qtquick \
   qml6-module-qtquick-controls \
   qml6-module-qtquick-layouts \
   qml6-module-qtquick-window \
   qml6-module-qtquick-templates \
   qt6-base-dev \
+  qt6-wayland \
   libxkbcommon0 \
   psmisc
 ```
@@ -140,6 +143,20 @@ sudo apt install -y \
 
 ## 🚀 Installation:
 
+### Option A — From Pre-built Release Tarball (Recommended):
+
+1. Download the latest `monitorize-*-linux-x86_64.tar.gz` from Releases.
+2. Extract and run the installer:
+
+```bash
+tar -xzf monitorize-*-linux-x86_64.tar.gz
+cd monitorize-*-linux-x86_64
+chmod +x install.sh
+./install.sh
+```
+
+### Option B — Build & Install from Source (Git):
+
 ```bash
 git clone --recursive https://github.com/vinnavannewton/project-monitorize.git
 cd project-monitorize/linux/scripts
@@ -147,7 +164,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Or run manually:
+Or run directly without desktop integration:
 
 ```bash
 cd project-monitorize/linux

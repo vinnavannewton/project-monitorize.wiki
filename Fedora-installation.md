@@ -63,9 +63,11 @@ sudo dnf install -y --skip-unavailable \
   python3-pip \
   python3-virtualenv \
   python3-pyqt6 \
+  python3-cryptography \
   qt6-qtdeclarative \
   qt6-qtquickcontrols2 \
   qt6-qtsvg \
+  qt6-qtwayland \
   android-tools
 ```
 
@@ -142,6 +144,20 @@ sudo dnf install -y \
 
 ## 🚀 Installation:
 
+### Option A — From Pre-built Release Tarball (Recommended):
+
+1. Download the latest `monitorize-*-linux-x86_64.tar.gz` from Releases.
+2. Extract and run the installer:
+
+```bash
+tar -xzf monitorize-*-linux-x86_64.tar.gz
+cd monitorize-*-linux-x86_64
+chmod +x install.sh
+./install.sh
+```
+
+### Option B — Build & Install from Source (Git):
+
 ```bash
 git clone --recursive https://github.com/vinnavannewton/project-monitorize.git
 cd project-monitorize/linux/scripts
@@ -149,7 +165,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Or run manually:
+Or run directly without desktop integration:
 
 ```bash
 cd project-monitorize/linux
