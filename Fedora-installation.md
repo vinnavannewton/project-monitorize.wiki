@@ -85,7 +85,7 @@ Log out and back in or reboot for group change to take effect.
 
 ### Step 4 — Prevent Firewall Blocking Wi-Fi Mode:
 
-Fedora commonly uses firewalld. Allow Monitorize so Android can discover and connect to the desktop if you dont have firewallD you can skip this step:
+Fedora commonly uses firewalld. Allow Monitorize so Android can discover and connect to the desktop, if you don't have firewallD you can skip this step:
 
 ```bash
 sudo firewall-cmd --permanent --add-service=mdns
