@@ -43,8 +43,8 @@ If not using `programs.monitorize.openFirewall`, allow the ports manually in `co
 
 ```nix
 networking.firewall = {
-  allowedTCPPorts = [ 7110 7114 47989 47990 49089 49090 ];
-  allowedUDPPorts = [ 5353 7113 7117 ];
+  allowedTCPPorts = [ 47984 47989 47990 48010 49084 49089 49090 49110 ];
+  allowedUDPPorts = [ 5353 ];
   allowedUDPPortRanges = [
     { from = 47998; to = 48010; }
     { from = 49098; to = 49110; }

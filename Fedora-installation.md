@@ -88,17 +88,23 @@ Log out and back in or reboot for group change to take effect.
 Fedora commonly uses firewalld. Allow Monitorize so Android can discover and connect to the desktop, if you don't have firewallD you can skip this step:
 
 ```bash
+# Local Network mDNS Discovery (Avahi / Moonlight)
 sudo firewall-cmd --permanent --add-service=mdns
-sudo firewall-cmd --permanent --add-port=7110/tcp
-sudo firewall-cmd --permanent --add-port=7113/udp
-sudo firewall-cmd --permanent --add-port=7114/tcp
-sudo firewall-cmd --permanent --add-port=7117/udp
+
+# Sunshine Backend — Primary Display (Instance 1)
+sudo firewall-cmd --permanent --add-port=47984/tcp
 sudo firewall-cmd --permanent --add-port=47989/tcp
 sudo firewall-cmd --permanent --add-port=47990/tcp
+sudo firewall-cmd --permanent --add-port=48010/tcp
 sudo firewall-cmd --permanent --add-port=47998-48010/udp
+
+# Sunshine Backend — Secondary Display (Instance 2)
+sudo firewall-cmd --permanent --add-port=49084/tcp
 sudo firewall-cmd --permanent --add-port=49089/tcp
 sudo firewall-cmd --permanent --add-port=49090/tcp
+sudo firewall-cmd --permanent --add-port=49110/tcp
 sudo firewall-cmd --permanent --add-port=49098-49110/udp
+
 sudo firewall-cmd --reload
 ```
 

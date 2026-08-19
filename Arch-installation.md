@@ -73,17 +73,25 @@ Log out and back in or reboot for group change to take effect.
 Arch does not enable a firewall by default. If you use UFW, allow Monitorize so Android can discover and connect to the desktop:
 
 ```bash
+# Local Network mDNS Discovery (Avahi / Moonlight)
 sudo ufw allow 5353/udp
-sudo ufw allow 7110/tcp
-sudo ufw allow 7113/udp
-sudo ufw allow 7114/tcp
-sudo ufw allow 7117/udp
+
+# Sunshine Backend — Primary Display (Instance 1)
+sudo ufw allow 47984/tcp
 sudo ufw allow 47989/tcp
 sudo ufw allow 47990/tcp
+sudo ufw allow 48010/tcp
 sudo ufw allow 47998:48010/udp
+
+# Sunshine Backend — Secondary Display (Instance 2)
+sudo ufw allow 49084/tcp
 sudo ufw allow 49089/tcp
 sudo ufw allow 49090/tcp
+sudo ufw allow 49110/tcp
 sudo ufw allow 49098:49110/udp
+
+# Enable and start Avahi for local network mDNS discovery
+sudo systemctl enable --now avahi-daemon
 ```
 
 ### Step 4 — Desktop-Specific (Arch)
