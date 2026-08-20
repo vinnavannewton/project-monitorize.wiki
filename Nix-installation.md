@@ -1,5 +1,5 @@
 ## <img src="https://raw.githubusercontent.com/NixOS/nixos-artwork/master/logo/nix-snowflake-colours.svg" height="28" alt="NixOS"> NixOS / Nix (Flake)
-A Nix flake is included — all dependencies are handled automatically.
+A Nix flake is included — Monitorize and its customized Sunshine backend are built together. Nix 2.27 or newer is required so the flake can fetch its nested Git submodules automatically.
 
 ### Try without installing:
 
@@ -35,7 +35,7 @@ Add the flake to your system configuration:
 ```
 Log out and back in, or reboot, so the changes take effect.
 
-The NixOS module installs the app, creates the dedicated `monitorize-input` group, creates the udev rule for `/dev/uinput`, loads the `uinput` kernel module, and opens the firewall ports.
+The NixOS module installs the app and bundled Sunshine fork, creates the dedicated `monitorize-input` group, creates the udev rule for `/dev/uinput`, loads the `uinput` kernel module, and opens only the two Sunshine port ranges plus mDNS.
 
 ### Prevent Firewall Blocking Wi-Fi Mode (Manual / Non-Module):
 
@@ -60,6 +60,8 @@ networking.firewall = {
 nix profile install github:vinnavannewton/project-monitorize
 ```
 
+An imperative profile install cannot configure the host's udev rules or firewall. Configure `/dev/uinput` access using a dedicated `monitorize-input` group and open the same Sunshine ports shown above before using touch or Wi-Fi discovery.
+
 ### Desktop-Specific (NixOS):
 
 KDE Plasma and Hyprland tools (`kscreen-doctor`, `wlr-randr`) are bundled in the package wrapper — no extra packages needed.
@@ -69,3 +71,5 @@ For **GNOME**, add this to your NixOS config:
 ```nix
 environment.variables.MUTTER_DEBUG_DISABLE_HW_CURSORS = "1";
 ```
+
+Monitorize supports Plasma 6.7+, GNOME 50+, and Hyprland. AMD and Intel use the host's VA-API driver, NVIDIA requires its proprietary driver for NVENC, and Sunshine's software encoder remains available as a fallback.

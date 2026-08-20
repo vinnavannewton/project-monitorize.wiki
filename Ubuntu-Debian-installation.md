@@ -13,7 +13,11 @@ sudo apt update
 ```bash
 sudo apt install -y \
   build-essential \
+  gcc-14 \
+  g++-14 \
   cmake \
+  nodejs \
+  npm \
   pkg-config \
   git \
   libssl-dev \
@@ -34,7 +38,11 @@ sudo apt install -y \
   libboost-all-dev \
   libnuma-dev \
   glslang-tools \
+  libvulkan-dev \
   libx11-dev \
+  libxcb1-dev \
+  libxcb-shm0-dev \
+  libxcb-xfixes0-dev \
   libxfixes-dev \
   libxrandr-dev \
   libxtst-dev \
@@ -52,6 +60,7 @@ sudo apt install -y \
   pipewire \
   wireplumber \
   python3-dbus \
+  python3-cairo \
   python3-gi \
   python3-dev \
   adb \
@@ -69,19 +78,27 @@ sudo apt install -y \
   qt6-base-dev \
   qt6-wayland \
   libxkbcommon0 \
-  psmisc
+  psmisc \
+  avahi-daemon
 ```
 
 ### Step 3 — Input Permission:
 
 ```bash
-echo 'KERNEL=="uinput", MODE="0660", GROUP="input"' | sudo tee /etc/udev/rules.d/99-uinput.rules
+sudo groupadd -f monitorize-input
+sudo usermod -aG monitorize-input "$USER"
+echo 'KERNEL=="uinput", MODE="0660", GROUP="monitorize-input"' | sudo tee /etc/udev/rules.d/99-monitorize-uinput.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/uinput.conf
-sudo usermod -aG input $USER
 ```
 Log out and back in or reboot for group change to take effect.
+
+After logging back in, verify access:
+
+```bash
+test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
+```
 
 ### Step 4 — Prevent Firewall Blocking Wi-Fi Mode:
 
@@ -148,30 +165,31 @@ sudo apt install -y \
 
 ## 🚀 Installation:
 
-### Option A — From Pre-built Release Tarball (Recommended):
+Monitorize supports Plasma 6.7+, GNOME 50+, and Hyprland. Ubuntu 24.04's default GNOME and Debian 13's default GNOME/Plasma versions may be older than these requirements; the dependency installation can succeed without making an unsupported desktop capable of virtual-display streaming.
 
-1. Download the latest `monitorize-*-linux-x86_64.tar.gz` from Releases.
-2. Extract and run the installer:
+Clone the eventual `main` branch and its bundled Sunshine backend:
 
 ```bash
-tar -xzf monitorize-*-linux-x86_64.tar.gz
-cd monitorize-*-linux-x86_64
+git clone --recurse-submodules https://github.com/vinnavannewton/project-monitorize.git
+cd project-monitorize
+git submodule update --init --recursive
+cd linux/scripts
 chmod +x install.sh
 ./install.sh
 ```
 
-### Option B — Build & Install from Source (Git):
+> **Keep the clone:** the launcher and virtual environment point into this folder. Moving or deleting `project-monitorize` breaks the installed app. Run `linux/scripts/install.sh remove` before deleting it.
+
+### Update an existing installation
 
 ```bash
-git clone --recursive https://github.com/vinnavannewton/project-monitorize.git
-cd project-monitorize/linux/scripts
-chmod +x install.sh
+cd project-monitorize
+git pull --ff-only --recurse-submodules
+git submodule update --init --recursive
+cd linux/scripts
 ./install.sh
 ```
 
-Or run directly without desktop integration:
+### Encoder drivers
 
-```bash
-cd project-monitorize/linux
-./venv/bin/python3 -m monitorize
-```
+AMD uses Mesa VA-API, Intel uses `intel-media-va-driver`, and NVIDIA requires its proprietary driver for NVENC. Monitorize can use Sunshine's software encoder when hardware encoding is unavailable.
