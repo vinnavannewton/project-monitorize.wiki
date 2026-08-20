@@ -58,6 +58,7 @@ sudo apt install -y \
   python3-pip \
   python3-venv \
   python3-pyqt6 \
+  python3-pyqt6.qtquick \
   libqt6svg6 \
   libqt6waylandclient6 \
   qml6-module-qtquick \
