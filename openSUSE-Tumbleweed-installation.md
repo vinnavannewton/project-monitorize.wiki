@@ -1,6 +1,6 @@
 ## openSUSE Tumbleweed
 
-This is an experimental source-installation guide for openSUSE Tumbleweed.
+This is the source-installation guide for openSUSE Tumbleweed.
 Tumbleweed is a rolling distribution, so first update it fully and ensure the
 desktop meets the Monitorize requirement: KDE Plasma 6.7+, GNOME 50+, or a
 Hyprland release that has passed the Monitorize smoke test. A successful
