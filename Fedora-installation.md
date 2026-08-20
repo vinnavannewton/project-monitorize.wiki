@@ -49,18 +49,8 @@ sudo dnf install -y --skip-unavailable \
   libXrandr-devel \
   libXtst-devel \
   libXi-devel \
-  gstreamer1 \
-  gstreamer1-plugins-base \
-  gstreamer1-plugins-good \
-  gstreamer1-plugins-bad-free \
-  gstreamer1-plugins-ugly-free \
-  gstreamer1-plugin-openh264 \
-  gstreamer1-plugin-libav \
-  gstreamer1-vaapi \
   pipewire \
-  pipewire-gstreamer \
   python3 \
-  python3-cairo \
   python3-jinja2 \
   python3-dbus \
   python3-gobject \
@@ -68,13 +58,11 @@ sudo dnf install -y --skip-unavailable \
   python3-pip \
   python3-virtualenv \
   python3-pyqt6 \
-  python3-cryptography \
   qt6-qtdeclarative \
   qt6-qtquickcontrols2 \
   qt6-qtsvg \
   qt6-qtwayland \
-  avahi \
-  android-tools
+  avahi
 ```
 
 ### Step 3 — Input Permission:
@@ -96,9 +84,9 @@ After logging back in, verify access:
 test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
 ```
 
-### Step 4 — Prevent Firewall Blocking Wi-Fi Mode:
+### Step 4 — Prevent Firewall Blocking Sunshine:
 
-Fedora commonly uses firewalld. Allow Monitorize so Android can discover and connect to the desktop, if you don't have firewallD you can skip this step:
+Fedora commonly uses firewalld. Allow Sunshine so Moonlight clients can discover and connect to the desktop, if you don't have firewallD you can skip this step:
 
 ```bash
 # Local Network mDNS Discovery (Avahi / Moonlight)
@@ -155,8 +143,7 @@ Log out and back in for the change to take effect.
 sudo dnf install -y \
   xdg-desktop-portal \
   xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk \
-  wlr-randr
+  xdg-desktop-portal-gtk
 ```
 
 ---
@@ -165,7 +152,7 @@ sudo dnf install -y \
 
 Monitorize supports Plasma 6.7+, GNOME 50+, and Hyprland. The installer can run on other desktops, but virtual-display streaming is not supported there.
 
-Clone the eventual `main` branch and its bundled Sunshine backend:
+Clone the `main` branch and its bundled Sunshine backend:
 
 ```bash
 git clone --recurse-submodules https://github.com/vinnavannewton/project-monitorize.git

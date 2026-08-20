@@ -48,26 +48,16 @@ sudo apt install -y \
   libxtst-dev \
   libxi-dev \
   python3-jinja2 \
-  gstreamer1.0-tools \
-  gstreamer1.0-plugins-base \
-  gstreamer1.0-plugins-good \
-  gstreamer1.0-plugins-bad \
-  gstreamer1.0-plugins-ugly \
-  gstreamer1.0-pipewire \
-  gstreamer1.0-vaapi \
   intel-media-va-driver \
   mesa-va-drivers \
   pipewire \
   wireplumber \
   python3-dbus \
-  python3-cairo \
   python3-gi \
   python3-dev \
-  adb \
   python3-pip \
   python3-venv \
   python3-pyqt6 \
-  python3-cryptography \
   libqt6svg6 \
   libqt6waylandclient6 \
   qml6-module-qtquick \
@@ -100,9 +90,9 @@ After logging back in, verify access:
 test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
 ```
 
-### Step 4 — Prevent Firewall Blocking Wi-Fi Mode:
+### Step 4 — Prevent Firewall Blocking Sunshine:
 
-If UFW is enabled, allow Monitorize so Android can discover and connect to the desktop:
+If UFW is enabled, allow Sunshine so Moonlight clients can discover and connect to the desktop:
 
 ```bash
 # Local Network mDNS Discovery (Avahi / Moonlight)
@@ -125,9 +115,11 @@ sudo ufw allow 49098:49110/udp
 
 ### Step 5 — Desktop-Specific (Debian / Ubuntu)
 
-### ~~KDE Plasma~~:
+### KDE Plasma:
 
-KDE support requires Plasma 6.7+ which isn't available on debian/ubuntu yet
+Monitorize supports **KDE Plasma 6.7+**. Stock Kubuntu 26.04 ships Plasma 6.6,
+so it is not supported yet. A future Ubuntu or Kubuntu release that ships
+Plasma 6.7 or newer is supported by this requirement.
 
 ```bash
 sudo apt install -y kscreen
@@ -135,9 +127,11 @@ sudo apt install -y kscreen
 
 ---
 
-### ~~GNOME~~:
+### GNOME:
 
-GNOME support requires GNOME 50+ which isn't available in debian/ubuntu yet.
+Monitorize supports **Ubuntu 26.04+ with GNOME 50+**. Ubuntu 24.04 ships an
+older GNOME version, and Debian 13's default GNOME is also below this
+requirement.
 
 No extra packages needed. However, you **must** disable Mutter hardware cursor rendering so the cursor is visible on the virtual monitor stream.
 
@@ -157,17 +151,21 @@ Log out and back in for the change to take effect.
 sudo apt install -y \
   xdg-desktop-portal \
   xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk \
-  wlr-randr
+  xdg-desktop-portal-gtk
 ```
 
 ---
 
 ## 🚀 Installation:
 
-Monitorize supports Plasma 6.7+, GNOME 50+, and Hyprland. Ubuntu 24.04's default GNOME and Debian 13's default GNOME/Plasma versions may be older than these requirements; the dependency installation can succeed without making an unsupported desktop capable of virtual-display streaming.
+Monitorize supports KDE Plasma 6.7+, GNOME 50+, and Hyprland. **Ubuntu 26.04+
+with GNOME 50+ is supported.** KDE support applies to any Ubuntu/Kubuntu
+release that provides Plasma 6.7+. Ubuntu 24.04, stock Kubuntu 26.04, and
+Debian 13's default GNOME/Plasma versions are below these desktop requirements;
+the dependency installation can succeed without making an unsupported desktop
+capable of virtual-display streaming.
 
-Clone the eventual `main` branch and its bundled Sunshine backend:
+Clone the `main` branch and its bundled Sunshine backend:
 
 ```bash
 git clone --recurse-submodules https://github.com/vinnavannewton/project-monitorize.git

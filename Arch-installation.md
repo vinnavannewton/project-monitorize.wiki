@@ -35,31 +35,18 @@ sudo pacman -S --needed \
   libxrandr \
   libxtst \
   libxi \
-  gstreamer \
-  gst-plugins-base \
-  gst-plugins-good \
-  gst-plugins-bad \
-  gst-plugins-ugly \
-  gst-libav \
-  gst-plugin-pipewire \
   wireplumber \
   python \
-  python-cairo \
   python-jinja \
-  python-cryptography \
   python-dbus \
-  python-evdev \
   python-gobject \
   python-pip \
   python-virtualenv \
   python-pyqt6 \
-  python-zeroconf \
   qt6-declarative \
   qt6-svg \
   qt6-wayland \
-  x264 \
-  avahi \
-  android-tools
+  avahi
 ```
 
 ### Step 2 — Input Permission:
@@ -80,9 +67,9 @@ After logging back in, verify access:
 test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
 ```
 
-### Step 3 — Prevent Firewall Blocking Wi-Fi Mode:
+### Step 3 — Prevent Firewall Blocking Sunshine:
 
-Arch does not enable a firewall by default. If you use UFW, allow Monitorize so Android can discover and connect to the desktop:
+Arch does not enable a firewall by default. If you use UFW, allow Sunshine so Moonlight clients can discover and connect to the desktop:
 
 ```bash
 # Local Network mDNS Discovery (Avahi / Moonlight)
@@ -140,8 +127,7 @@ Log out and back in for the change to take effect.
 sudo pacman -S --needed \
   xdg-desktop-portal \
   xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk \
-  wlr-randr
+  xdg-desktop-portal-gtk
 ```
 
 ---
@@ -150,7 +136,7 @@ sudo pacman -S --needed \
 
 Monitorize supports Plasma 6.7+, GNOME 50+, and Hyprland. The installer can run on other desktops, but virtual-display streaming is not supported there.
 
-Clone the eventual `main` branch and its bundled Sunshine backend:
+Clone the `main` branch and its bundled Sunshine backend:
 
 ```bash
 git clone --recurse-submodules https://github.com/vinnavannewton/project-monitorize.git

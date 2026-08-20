@@ -37,7 +37,7 @@ Log out and back in, or reboot, so the changes take effect.
 
 The NixOS module installs the app and bundled Sunshine fork, creates the dedicated `monitorize-input` group, creates the udev rule for `/dev/uinput`, loads the `uinput` kernel module, and opens only the two Sunshine port ranges plus mDNS.
 
-### Prevent Firewall Blocking Wi-Fi Mode (Manual / Non-Module):
+### Prevent Firewall Blocking Sunshine (Manual / Non-Module):
 
 If not using `programs.monitorize.openFirewall`, allow the ports manually in `configuration.nix`:
 
@@ -64,7 +64,7 @@ An imperative profile install cannot configure the host's udev rules or firewall
 
 ### Desktop-Specific (NixOS):
 
-KDE Plasma and Hyprland tools (`kscreen-doctor`, `wlr-randr`) are bundled in the package wrapper — no extra packages needed.
+The package supplies `kscreen-doctor` for KDE. Hyprland supplies `hyprctl` as part of the running desktop environment.
 
 For **GNOME**, add this to your NixOS config:
 
