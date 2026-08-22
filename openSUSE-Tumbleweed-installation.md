@@ -1,10 +1,7 @@
 ## openSUSE Tumbleweed
 
-This is the source-installation guide for openSUSE Tumbleweed.
-Tumbleweed is a rolling distribution, so first update it fully and ensure the
-desktop meets the Monitorize requirement: KDE Plasma 6.7+, GNOME 50+, or a
-Hyprland release that has passed the Monitorize smoke test. A successful
-installation alone does not make an older desktop version supported.
+Source-installation guide for openSUSE Tumbleweed.
+Ensure the desktop meets the Monitorize requirement: KDE Plasma 6.7+, GNOME 50+.
 
 ### Step 1 — Update Tumbleweed
 
@@ -12,8 +9,6 @@ installation alone does not make an older desktop version supported.
 sudo zypper refresh
 sudo zypper dup
 ```
-
-Reboot if the update installed a new kernel, Mesa stack, or desktop session.
 
 ### Step 2 — Install Core Dependencies
 
@@ -76,9 +71,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/uinput.conf
 ```
-
-Log out and back in, or reboot. Then verify that Sunshine can create input
-devices:
+reboot. Then verify that Sunshine can create input devices:
 
 ```bash
 test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
@@ -117,7 +110,7 @@ sudo zypper --non-interactive install kscreen6
 
 #### GNOME 50+
 
-No extra package is required. Disable Mutter hardware cursor rendering so the
+Disable Mutter hardware cursor rendering so the
 cursor remains visible in the virtual-monitor stream:
 
 ```bash
@@ -161,9 +154,3 @@ git submodule update --init --recursive
 cd linux/scripts
 ./install.sh
 ```
-
-### Encoder Drivers
-
-AMD and Intel normally use Mesa/VA-API drivers. NVIDIA requires the matching
-proprietary driver for NVENC. Sunshine can use its software encoder when no
-hardware encoder is available, although performance will be lower.
