@@ -1,4 +1,4 @@
-## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/OpenSUSE_Tumbleweed_green_logo.svg/330px-OpenSUSE_Tumbleweed_green_logo.svg.png" height="28" alt="openSUSE Tumbleweed"> openSUSE Tumbleweed (Zypper)
+## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/OpenSUSE_Geeko_button.svg/64px-OpenSUSE_Geeko_button.svg.png" height="28" alt="openSUSE"> openSUSE Tumbleweed
 
 Source-installation guide for openSUSE Tumbleweed.
 Ensure the desktop meets the Monitorize requirement: KDE Plasma 6.7+, GNOME 50+.
