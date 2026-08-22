@@ -1,4 +1,4 @@
-## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/OpenSUSE_Geeko_button.svg/168px-OpenSUSE_Geeko_button.svg.png" height="28" alt="openSUSE"> openSUSE Tumbleweed
+## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Arch_Linux_%22Crystal%22_icon.svg/330px-Arch_Linux_%22Crystal%22_icon.svg.png" height="28" alt="Arch Linux"> Arch Linux
 
 ### Step 1 — Install Core Dependencies:
 
