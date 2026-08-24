@@ -1,14 +1,120 @@
-## <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Debian-OpenLogo.svg" height="28" alt="Debian"> Ubuntu / Debian (APT)
+## Ubuntu (APT)
 
-### Step 1 — Enable non-free repos (Debian only, skip on Ubuntu):
+Monitorize supports **Ubuntu 26.04 AMD64** with KDE Plasma 6.7+, GNOME 50+, or
+a supported Hyprland session.
+
+## Index
+
+- [Method 1: Install the DEB (Recommended)](#method-1-install-the-deb-recommended)
+
+- [Method 2: Install from source (Advanced)](#method-2-install-from-source-advanced)
+
+## Method 1: Install the DEB (Recommended)
+
+### Step 1 — Download the DEB
+
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download the DEB built for **Ubuntu 26.04 AMD64**.
+
+### Step 2 — Install Monitorize
 
 ```bash
-sudo apt install -y software-properties-common
-sudo apt-add-repository non-free
-sudo apt update
+cd ~/Downloads
+sudo apt install ./monitorize_[0-9]*_amd64.deb
 ```
 
-### Step 2 — Install Core Dependencies:
+### Step 3 — Enable touch and input
+
+The DEB creates the `monitorize-input` group, installs the `/dev/uinput` rule,
+and configures the `uinput` module. Add your user to that group:
+
+```bash
+sudo usermod -aG monitorize-input "$USER"
+```
+
+### Step 4 — Allow Moonlight connections
+
+If you use firewalld, enable the Monitorize service installed by the DEB:
+
+```bash
+sudo firewall-cmd --permanent --add-service=monitorize
+sudo firewall-cmd --reload
+```
+
+If you use UFW instead, allow mDNS and both Sunshine instances:
+
+```bash
+sudo ufw allow 5353/udp
+sudo ufw allow 47984/tcp
+sudo ufw allow 47989/tcp
+sudo ufw allow 47990/tcp
+sudo ufw allow 48010/tcp
+sudo ufw allow 47998:48010/udp
+sudo ufw allow 49084/tcp
+sudo ufw allow 49089/tcp
+sudo ufw allow 49090/tcp
+sudo ufw allow 49110/tcp
+sudo ufw allow 49098:49110/udp
+```
+
+If you use another firewall, configure the equivalent rules.
+
+## Encoder drivers
+
+Make sure an encoder is available: AMD uses Mesa VA-API, Intel uses the Intel
+media VA-API driver, and NVIDIA requires its proprietary driver for NVENC.
+Software encoding is available as a slower fallback.
+
+## Desktop-specific setup
+
+### KDE Plasma 6.7+
+
+```bash
+sudo apt install -y kscreen
+```
+
+### GNOME 50+
+
+Disable Mutter hardware cursor rendering so the cursor remains visible in the
+virtual-monitor stream:
+
+```bash
+sudo sh -c 'touch /etc/environment &&
+  sed -i "/^MUTTER_DEBUG_DISABLE_HW_CURSORS=/d" /etc/environment &&
+  printf "%s\\n" "MUTTER_DEBUG_DISABLE_HW_CURSORS=1" >> /etc/environment'
+```
+
+### Hyprland
+
+```bash
+sudo apt install -y \
+  xdg-desktop-portal \
+  xdg-desktop-portal-hyprland \
+  xdg-desktop-portal-gtk
+```
+
+### Finish the DEB installation
+
+Restart to apply group membership, `uinput`, and desktop-environment changes:
+
+```bash
+reboot
+```
+
+After logging back in, verify input access:
+
+```bash
+test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
+```
+
+Launch Monitorize from the application menu or run:
+
+```bash
+monitorize
+```
+
+## Method 2: Install from source (Advanced)
+
+### Step 1 — Install Core Dependencies:
 
 ```bash
 sudo apt install -y \
@@ -73,7 +179,7 @@ sudo apt install -y \
   avahi-daemon
 ```
 
-### Step 3 — Input Permission:
+### Step 2 — Input Permission:
 
 ```bash
 sudo groupadd -f monitorize-input
@@ -83,6 +189,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/uinput.conf
 ```
+
 Log out and back in or reboot for group change to take effect.
 
 After logging back in, verify access:
@@ -91,7 +198,7 @@ After logging back in, verify access:
 test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
 ```
 
-### Step 4 — Prevent Firewall Blocking Sunshine:
+### Step 3 — Prevent Firewall Blocking Sunshine:
 
 If UFW is enabled, allow Sunshine so Moonlight clients can discover and connect to the desktop:
 
@@ -114,7 +221,7 @@ sudo ufw allow 49110/tcp
 sudo ufw allow 49098:49110/udp
 ```
 
-### Step 5 — Desktop-Specific (Debian / Ubuntu)
+### Step 4 — Desktop-Specific (Ubuntu)
 
 ### KDE Plasma:
 
@@ -131,8 +238,7 @@ sudo apt install -y kscreen
 ### GNOME:
 
 Monitorize supports **Ubuntu 26.04+ with GNOME 50+**. Ubuntu 24.04 ships an
-older GNOME version, and Debian 13's default GNOME is also below this
-requirement.
+older GNOME version and does not meet this requirement.
 
 No extra packages needed. However, you **must** disable Mutter hardware cursor rendering so the cursor is visible on the virtual monitor stream.
 
@@ -157,14 +263,7 @@ sudo apt install -y \
 
 ---
 
-## 🚀 Installation:
-
-Monitorize supports KDE Plasma 6.7+, GNOME 50+, and Hyprland. **Ubuntu 26.04+
-with GNOME 50+ is supported.** KDE support applies to any Ubuntu/Kubuntu
-release that provides Plasma 6.7+. Ubuntu 24.04, stock Kubuntu 26.04, and
-Debian 13's default GNOME/Plasma versions are below these desktop requirements;
-the dependency installation can succeed without making an unsupported desktop
-capable of virtual-display streaming.
+### Step 5 — Clone and install
 
 Clone the `main` branch and its bundled Sunshine backend:
 
@@ -188,7 +287,3 @@ git submodule update --init --recursive
 cd linux/scripts
 ./install.sh
 ```
-
-### Encoder drivers
-
-AMD uses Mesa VA-API, Intel uses `intel-media-va-driver`, and NVIDIA requires its proprietary driver for NVENC. Monitorize can use Sunshine's software encoder when hardware encoding is unavailable.

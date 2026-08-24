@@ -4,6 +4,6 @@ Welcome to the project-monitorize wiki!
 
 - [[Fedora-installation]]
 - [[Arch-installation]]
-- [[Ubuntu-Debian-installation]]
+- [[Ubuntu-installation]]
 - [[openSUSE-Tumbleweed-installation]]
 - [[Nix-installation]]
