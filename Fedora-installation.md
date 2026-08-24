@@ -11,10 +11,6 @@ supported Hyprland session.
 
 ## Method 1: Install the RPM (Recommended)
 
-The RPM contains Monitorize, the KDE virtual-output helper, and the pinned
-Sunshine backend. You do not need Git, compilers, npm, CMake, submodules, or a
-permanent source checkout.
-
 ### Step 1 — Download the RPM
 
 Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest).
@@ -25,6 +21,8 @@ Open the [latest Monitorize release](https://github.com/vinnavannewton/project-m
 cd ~/Downloads
 sudo dnf install ./monitorize-[0-9]*.fc44.x86_64.rpm
 ```
+
+
 
 ### Step 3 — Enable touch and input
 

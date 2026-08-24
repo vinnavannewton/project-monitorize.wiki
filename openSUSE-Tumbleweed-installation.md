@@ -1,7 +1,97 @@
 ## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/OpenSUSE_Tumbleweed_green_logo.svg/330px-OpenSUSE_Tumbleweed_green_logo.svg.png" height="28" alt="openSUSE Tumbleweed"> openSUSE Tumbleweed
 
-Source-installation guide for openSUSE Tumbleweed.
-Ensure the desktop meets the Monitorize requirement: KDE Plasma 6.7+, GNOME 50+.
+## Index
+
+- [Method 1: Install the RPM (Recommended)](#method-1-install-the-rpm-recommended)
+
+- [Method 2: Install from source (Advanced)](#method-2-install-from-source-advanced)
+
+## Method 1: Install the RPM (Recommended)
+
+### Step 1 — Download the RPM
+
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download the RPM built for **openSUSE Tumbleweed x86_64**.
+
+### Step 2 — Install Monitorize
+
+```bash
+cd ~/Downloads
+sudo zypper install --allow-unsigned-rpm ./monitorize-[0-9]*.tw.x86_64.rpm
+```
+
+### Step 3 — Enable touch and input
+
+The RPM creates the `monitorize-input` group, installs the `/dev/uinput` rule,
+and configures the `uinput` module. Add your user to that group:
+
+```bash
+sudo usermod -aG monitorize-input "$USER"
+```
+
+### Step 4 — Allow Moonlight connections
+
+```bash
+sudo firewall-cmd --permanent --add-service=monitorize
+sudo firewall-cmd --reload
+```
+
+If you do not use firewalld, configure the equivalent rules in your firewall.
+
+## Encoder drivers
+
+Make sure an encoder is available: AMD uses Mesa VA-API, Intel uses the Intel
+media VA-API driver, and NVIDIA requires its proprietary driver for NVENC.
+Software encoding is available as a slower fallback.
+
+## Desktop-specific setup
+
+### KDE Plasma 6.7+
+
+```bash
+sudo zypper --non-interactive install kscreen6
+```
+
+### GNOME 50+
+
+Disable Mutter hardware cursor rendering so the cursor remains visible in the
+virtual-monitor stream:
+
+```bash
+sudo sh -c 'touch /etc/environment &&
+  sed -i "/^MUTTER_DEBUG_DISABLE_HW_CURSORS=/d" /etc/environment &&
+  printf "%s\\n" "MUTTER_DEBUG_DISABLE_HW_CURSORS=1" >> /etc/environment'
+```
+
+### Hyprland
+
+```bash
+sudo zypper --non-interactive install \
+  xdg-desktop-portal \
+  xdg-desktop-portal-hyprland \
+  xdg-desktop-portal-gtk
+```
+
+### Finish the RPM installation
+
+Restart to apply group membership, `uinput`, and desktop environment changes:
+
+```bash
+reboot
+```
+
+After logging back in, verify input access:
+
+```bash
+test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
+```
+
+Launch Monitorize from the application menu or run:
+
+```bash
+monitorize
+```
+
+## Method 2: Install from source (Advanced)
 
 ### Step 1 — Update Tumbleweed
 
@@ -71,6 +161,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/uinput.conf
 ```
+
 reboot. Then verify that Sunshine can create input devices:
 
 ```bash
@@ -128,7 +219,7 @@ sudo zypper --non-interactive install \
   xdg-desktop-portal-gtk
 ```
 
-## Installation
+### Step 5 — Clone and install
 
 Clone the `main` branch and its bundled Sunshine backend:
 
