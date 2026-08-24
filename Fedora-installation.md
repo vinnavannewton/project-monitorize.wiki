@@ -1,18 +1,117 @@
 ## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Fedora_icon_(2021).svg/960px-Fedora_icon_(2021).svg.png" height="28" alt="Fedora"> Fedora
 
+Monitorize supports Fedora 44 x86_64 with KDE Plasma 6.7+, GNOME 50+, or a
+supported Hyprland session.
+
 ## Index
 
-- [Method 1: Manual Install Recommended](#method-1-manual-install-recommended)
+- [Method 1: Install the RPM (Recommended)](#method-1-install-the-rpm-recommended)
 
-## Method 1: Manual Install Recommended
+- [Method 2: Install from source (Advanced)](#method-2-install-from-source-advanced)
 
-### Step 1 — Enable RPM Fusion:
+## Method 1: Install the RPM (Recommended)
+
+The RPM contains Monitorize, the KDE virtual-output helper, and the pinned
+Sunshine backend. You do not need Git, compilers, npm, CMake, submodules, or a
+permanent source checkout.
+
+### Step 1 — Download the RPM
+
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest).
+
+### Step 2 — Install Monitorize
+
+```bash
+cd ~/Downloads
+sudo dnf install ./monitorize-[0-9]*.fc44.x86_64.rpm
+```
+
+### Step 3 — Enable touch and input
+
+The RPM creates the `monitorize-input` group, installs the `/dev/uinput` rule,
+and configures the `uinput` module. Add your user to that group:
+
+```bash
+sudo usermod -aG monitorize-input "$USER"
+```
+
+### Step 4 — Allow Moonlight connections
+
+If you use firewalld, enable the Monitorize service installed by the RPM.
+
+```bash
+sudo firewall-cmd --permanent --add-service=monitorize
+sudo firewall-cmd --reload
+```
+
+If you do not use firewalld, configure the equivalent rules in your firewall.
+
+## Encoder drivers
+
+Make sure encoders are properly installed in your system, AMD uses Mesa VA-API, Intel uses the Intel media VA-API driver, and NVIDIA
+requires its proprietary driver for NVENC. 
+
+## Desktop-specific setup
+
+### KDE Plasma 6.7+
+
+```bash
+sudo dnf install -y kscreen
+```
+
+### GNOME 50+
+
+Disable Mutter hardware cursor rendering so the cursor remains visible in the
+virtual-monitor stream:
+
+```bash
+sudo sh -c 'touch /etc/environment &&
+  sed -i "/^MUTTER_DEBUG_DISABLE_HW_CURSORS=/d" /etc/environment &&
+  printf "%s\n" "MUTTER_DEBUG_DISABLE_HW_CURSORS=1" >> /etc/environment'
+```
+
+### Hyprland
+
+```bash
+sudo dnf install -y \
+  xdg-desktop-portal-hyprland \
+  xdg-desktop-portal-gtk
+```
+
+### Finish the RPM installation
+
+Restart to apply group membership, `uinput`, and desktop environment changes:
+
+```bash
+reboot
+```
+
+After logging back in, verify input access:
+
+```bash
+test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
+```
+
+Launch Monitorize from the application menu or run:
+
+```bash
+monitorize
+```
+
+## 
+
+## Method 2: Install from source (Advanced)
+
+Use this method if you want to build Monitorize and its pinned Sunshine backend
+from source. The source installation remains tied to its cloned directory.
+
+### Step 1 — Enable RPM Fusion
 
 ```bash
 bash -c 'sudo dnf install -y https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm'
 ```
 
-### Step 2 — Install Core Dependencies:
+### Step 2 — Install build dependencies
 
 ```bash
 sudo dnf install -y --skip-unavailable \
@@ -65,7 +164,7 @@ sudo dnf install -y --skip-unavailable \
   avahi
 ```
 
-### Step 3 — Input Permission:
+### Step 3 — Configure input permission
 
 ```bash
 sudo groupadd -f monitorize-input
@@ -76,30 +175,19 @@ sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/uinput.conf
 ```
 
-Log out and back in or reboot for group change to take effect.
+### Step 4 — Configure firewalld
 
-After logging back in, verify access:
-
-```bash
-test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
-```
-
-### Step 4 — Prevent Firewall Blocking Sunshine:
-
-Fedora commonly uses firewalld. Allow Sunshine so Moonlight clients can discover and connect to the desktop, if you don't have firewallD you can skip this step:
+If you use firewalld, allow mDNS and both Sunshine instances:
 
 ```bash
-# Local Network mDNS Discovery (Avahi / Moonlight)
 sudo firewall-cmd --permanent --add-service=mdns
 
-# Sunshine Backend — Primary Display (Instance 1)
 sudo firewall-cmd --permanent --add-port=47984/tcp
 sudo firewall-cmd --permanent --add-port=47989/tcp
 sudo firewall-cmd --permanent --add-port=47990/tcp
 sudo firewall-cmd --permanent --add-port=48010/tcp
 sudo firewall-cmd --permanent --add-port=47998-48010/udp
 
-# Sunshine Backend — Secondary Display (Instance 2)
 sudo firewall-cmd --permanent --add-port=49084/tcp
 sudo firewall-cmd --permanent --add-port=49089/tcp
 sudo firewall-cmd --permanent --add-port=49090/tcp
@@ -109,50 +197,9 @@ sudo firewall-cmd --permanent --add-port=49098-49110/udp
 sudo firewall-cmd --reload
 ```
 
-### Step 5 — Desktop-Specific (Fedora):
+Complete the relevant [desktop-specific setup](#desktop-specific-setup) above.
 
-### KDE Plasma:
-
-KDE support requires Plasma 6.7+
-
-```bash
-sudo dnf install -y kscreen
-```
-
----
-
-### GNOME:
-
-GNOME support requires GNOME 50+
-
-No extra packages needed. However, you **must** disable Mutter hardware cursor rendering so the cursor is visible on the virtual monitor stream.
-
-Open `/etc/environment` and add this line at the bottom:
-
-```bash
-MUTTER_DEBUG_DISABLE_HW_CURSORS=1
-```
-
-Log out and back in for the change to take effect.
-
----
-
-### Hyprland:
-
-```bash
-sudo dnf install -y \
-  xdg-desktop-portal \
-  xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk
-```
-
----
-
-## 🚀 Installation:
-
-Monitorize supports Plasma 6.7+, GNOME 50+, and Hyprland. The installer can run on other desktops, but virtual-display streaming is not supported there.
-
-Clone the `main` branch and its bundled Sunshine backend:
+### Step 5 — Clone and install
 
 ```bash
 git clone --recurse-submodules https://github.com/vinnavannewton/project-monitorize.git
@@ -163,9 +210,21 @@ chmod +x install.sh
 ./install.sh
 ```
 
-> **Keep the clone:** the launcher and virtual environment point into this folder. Moving or deleting `project-monitorize` breaks the installed app. Run `linux/scripts/install.sh remove` before deleting it.
+> **Keep the clone:** the launcher and virtual environment point into this
+> folder. Moving or deleting `project-monitorize` breaks the source
+> installation. Run `linux/scripts/install.sh remove` before deleting it.
 
-### Update an existing installation
+Restart after installation, then verify input access:
+
+```bash
+reboot
+```
+
+```bash
+test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
+```
+
+### Update a source installation
 
 ```bash
 cd project-monitorize
@@ -174,7 +233,3 @@ git submodule update --init --recursive
 cd linux/scripts
 ./install.sh
 ```
-
-### Encoder drivers
-
-AMD uses Mesa VA-API, Intel uses the Intel media VA-API driver, and NVIDIA requires its proprietary driver for NVENC. Monitorize can use Sunshine's software encoder when hardware encoding is unavailable.
