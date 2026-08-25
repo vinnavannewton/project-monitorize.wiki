@@ -1,19 +1,19 @@
 ## <img src="https://raw.githubusercontent.com/NixOS/nixos-artwork/master/logo/nix-snowflake-colours.svg" height="28" alt="NixOS"> NixOS / Nix (Flake)
 
-Requires Nix 2.27+, Git, and a `git+https` source URL because Monitorize includes recursive Sunshine submodules. A first VM build needs roughly 50 GiB of disk space.
+Requires Nix 2.27+ and Git. Monitorize must use a `git+https` source URL because it includes recursive Sunshine submodules. A source build needs roughly 50 GiB of free VM disk space.
 
-### NixOS
+### Prerequisites
 
-On a fresh NixOS install, add this to `/etc/nixos/configuration.nix` and apply it before creating `/etc/nixos/flake.nix`:
+On a stock NixOS installation, enable flakes and install Git in the system configuration:
 
 ```nix
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
 environment.systemPackages = with pkgs; [ git ];
 ```
 
-```bash
-sudo nixos-rebuild switch
-```
+Apply the configuration normally before using the flake.
+
+### NixOS
 
 Create `/etc/nixos/flake.nix`. Replace `my-hostname` and `yourname`:
 
