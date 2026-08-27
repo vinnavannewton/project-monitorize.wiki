@@ -22,42 +22,6 @@ cd ~/Downloads
 sudo apt install ./monitorize_[0-9]*_amd64.deb
 ```
 
-### Step 3 — Enable touch and input
-
-The DEB creates the `monitorize-input` group, installs the `/dev/uinput` rule,
-and configures the `uinput` module. Add your user to that group:
-
-```bash
-sudo usermod -aG monitorize-input "$USER"
-```
-
-### Step 4 — Allow Moonlight connections
-
-If you use firewalld, enable the Monitorize service installed by the DEB:
-
-```bash
-sudo firewall-cmd --permanent --add-service=monitorize
-sudo firewall-cmd --reload
-```
-
-If you use UFW instead, allow mDNS and both Sunshine instances:
-
-```bash
-sudo ufw allow 5353/udp
-sudo ufw allow 47984/tcp
-sudo ufw allow 47989/tcp
-sudo ufw allow 47990/tcp
-sudo ufw allow 48010/tcp
-sudo ufw allow 47998:48010/udp
-sudo ufw allow 49084/tcp
-sudo ufw allow 49089/tcp
-sudo ufw allow 49090/tcp
-sudo ufw allow 49110/tcp
-sudo ufw allow 49098:49110/udp
-```
-
-If you use another firewall, configure the equivalent rules.
-
 ## Encoder drivers
 
 Make sure an encoder is available: AMD uses Mesa VA-API, Intel uses the Intel
@@ -92,25 +56,7 @@ sudo apt install -y \
   xdg-desktop-portal-gtk
 ```
 
-### Finish the DEB installation
-
-Restart to apply group membership, `uinput`, and desktop-environment changes:
-
-```bash
-reboot
-```
-
-After logging back in, verify input access:
-
-```bash
-test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
-```
-
-Launch Monitorize from the application menu or run:
-
-```bash
-monitorize
-```
+### 
 
 ## Method 2: Install from source (Advanced)
 

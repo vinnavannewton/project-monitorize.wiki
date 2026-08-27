@@ -19,24 +19,6 @@ cd ~/Downloads
 sudo zypper install --allow-unsigned-rpm ./monitorize-[0-9]*.tw.x86_64.rpm
 ```
 
-### Step 3 — Enable touch and input
-
-The RPM creates the `monitorize-input` group, installs the `/dev/uinput` rule,
-and configures the `uinput` module. Add your user to that group:
-
-```bash
-sudo usermod -aG monitorize-input "$USER"
-```
-
-### Step 4 — Allow Moonlight connections
-
-```bash
-sudo firewall-cmd --permanent --add-service=monitorize
-sudo firewall-cmd --reload
-```
-
-If you do not use firewalld, configure the equivalent rules in your firewall.
-
 ## Encoder drivers
 
 Make sure an encoder is available: AMD uses Mesa VA-API, Intel uses the Intel
@@ -71,25 +53,7 @@ sudo zypper --non-interactive install \
   xdg-desktop-portal-gtk
 ```
 
-### Finish the RPM installation
-
-Restart to apply group membership, `uinput`, and desktop environment changes:
-
-```bash
-reboot
-```
-
-After logging back in, verify input access:
-
-```bash
-test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
-```
-
-Launch Monitorize from the application menu or run:
-
-```bash
-monitorize
-```
+### 
 
 ## Method 2: Install from source (Advanced)
 

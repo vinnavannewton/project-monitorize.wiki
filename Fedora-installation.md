@@ -22,28 +22,6 @@ cd ~/Downloads
 sudo dnf install ./monitorize-[0-9]*.fc44.x86_64.rpm
 ```
 
-
-
-### Step 3 — Enable touch and input
-
-The RPM creates the `monitorize-input` group, installs the `/dev/uinput` rule,
-and configures the `uinput` module. Add your user to that group:
-
-```bash
-sudo usermod -aG monitorize-input "$USER"
-```
-
-### Step 4 — Allow Moonlight connections
-
-If you use firewalld, enable the Monitorize service installed by the RPM.
-
-```bash
-sudo firewall-cmd --permanent --add-service=monitorize
-sudo firewall-cmd --reload
-```
-
-If you do not use firewalld, configure the equivalent rules in your firewall.
-
 ## Encoder drivers
 
 Make sure encoders are properly installed in your system, AMD uses Mesa VA-API, Intel uses the Intel media VA-API driver, and NVIDIA
@@ -74,26 +52,6 @@ sudo sh -c 'touch /etc/environment &&
 sudo dnf install -y \
   xdg-desktop-portal-hyprland \
   xdg-desktop-portal-gtk
-```
-
-### Finish the RPM installation
-
-Restart to apply group membership, `uinput`, and desktop environment changes:
-
-```bash
-reboot
-```
-
-After logging back in, verify input access:
-
-```bash
-test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
-```
-
-Launch Monitorize from the application menu or run:
-
-```bash
-monitorize
 ```
 
 ## 
