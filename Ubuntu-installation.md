@@ -5,9 +5,9 @@ a supported Hyprland session.
 
 ## Index
 
-- [Method 1: Install from source (Recommended)](#method-2-install-from-source-advanced)
+- [Method 1: Install from source (Recommended)](#method-1-install-from-source-recommended)
 
-- [Method 2: Install the DEB (beta)](#method-1-install-the-deb-recommended)
+- [Method 2: Install the DEB (beta)](#method-2-install-the-deb-beta)
 
 ## Method 1: Install from source (Recommended)
 
