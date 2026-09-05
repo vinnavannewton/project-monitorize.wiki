@@ -139,9 +139,8 @@ sudo dnf install -y \
 ### Step 6 — Clone and install
 
 ```bash
-git clone --recurse-submodules https://github.com/vinnavannewton/project-monitorize.git
+git clone --depth 1 https://github.com/vinnavannewton/project-monitorize.git
 cd project-monitorize
-git submodule update --init --recursive
 cd linux/scripts
 chmod +x install.sh
 ./install.sh
@@ -165,8 +164,7 @@ test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
 
 ```bash
 cd project-monitorize
-git pull --ff-only --recurse-submodules
-git submodule update --init --recursive
+git pull --ff-only
 cd linux/scripts
 ./install.sh
 ```

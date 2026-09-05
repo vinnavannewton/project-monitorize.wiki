@@ -139,9 +139,8 @@ sudo zypper --non-interactive install \
 Clone the `main` branch and its bundled Sunshine backend:
 
 ```bash
-git clone --recurse-submodules https://github.com/vinnavannewton/project-monitorize.git
+git clone --depth 1 https://github.com/vinnavannewton/project-monitorize.git
 cd project-monitorize
-git submodule update --init --recursive
 cd linux/scripts
 chmod +x install.sh
 ./install.sh
@@ -155,8 +154,7 @@ chmod +x install.sh
 
 ```bash
 cd project-monitorize
-git pull --ff-only --recurse-submodules
-git submodule update --init --recursive
+git pull --ff-only
 cd linux/scripts
 ./install.sh
 ```
