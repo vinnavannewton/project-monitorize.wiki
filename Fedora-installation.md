@@ -165,6 +165,7 @@ test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
 ```bash
 cd project-monitorize
 git pull --ff-only
+
 cd linux/scripts
 ./install.sh
 ```

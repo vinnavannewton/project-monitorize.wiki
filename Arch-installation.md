@@ -59,6 +59,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/uinput.conf
 ```
+
 Log out and back in or reboot for group change to take effect.
 
 After logging back in, verify access:
@@ -153,6 +154,7 @@ chmod +x install.sh
 ```bash
 cd project-monitorize
 git pull --ff-only
+
 cd linux/scripts
 ./install.sh
 ```

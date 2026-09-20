@@ -155,6 +155,7 @@ chmod +x install.sh
 ```bash
 cd project-monitorize
 git pull --ff-only
+git submodule update --init --recursive
 cd linux/scripts
 ./install.sh
 ```
