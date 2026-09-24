@@ -139,7 +139,7 @@ sudo zypper --non-interactive install \
 Clone the `main` branch and its bundled Sunshine backend:
 
 ```bash
-git clone --depth 1 https://github.com/vinnavannewton/project-monitorize.git
+git clone https://github.com/vinnavannewton/project-monitorize.git
 cd project-monitorize
 cd linux/scripts
 chmod +x install.sh
