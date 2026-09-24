@@ -69,6 +69,7 @@ sudo apt install -y \
   qml6-module-qtquick-layouts \
   qml6-module-qtquick-window \
   qml6-module-qtquick-templates \
+  qml6-module-qtqml-workerscript \
   qt6-base-dev \
   qt6-wayland \
   libxkbcommon0 \
