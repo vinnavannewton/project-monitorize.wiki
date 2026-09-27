@@ -65,6 +65,8 @@ Log out and back in or reboot for group change to take effect.
 After logging back in, verify access:
 
 ```bash
+id -nG | tr ' ' '\n' | grep -Fx monitorize-input
+test "$(stat -c %G /dev/uinput)" = monitorize-input
 test -r /dev/uinput && test -w /dev/uinput && echo "uinput ready"
 ```
 
