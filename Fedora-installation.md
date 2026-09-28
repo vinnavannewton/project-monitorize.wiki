@@ -38,6 +38,7 @@ sudo dnf install -y --skip-unavailable \
   mesa-libgbm-devel \
   libdrm-devel \
   libva-devel \
+  libva-utils \
   libvdpau-devel \
   pulseaudio-libs-devel \
   libcap-devel \

@@ -19,6 +19,7 @@ sudo pacman -S --needed \
   mesa \
   libdrm \
   libva \
+  libva-utils \
   libvdpau \
   libpulse \
   libcap \

@@ -32,6 +32,7 @@ sudo apt install -y \
   libgbm-dev \
   libdrm-dev \
   libva-dev \
+  vainfo \
   libvdpau-dev \
   libpulse-dev \
   libcap-dev \

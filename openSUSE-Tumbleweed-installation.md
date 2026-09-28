@@ -35,6 +35,7 @@ sudo zypper --non-interactive install \
   libgbm-devel \
   libdrm-devel \
   libva-devel \
+  libva-utils \
   libvdpau-devel \
   libpulse-devel \
   libcap-devel \
