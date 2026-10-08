@@ -22,6 +22,7 @@ bash -c 'sudo dnf install -y https://download1.rpmfusion.org/free/fedora/rpmfusi
 ```bash
 sudo dnf install -y --skip-unavailable \
   git \
+  patch \
   cmake \
   gcc \
   gcc-c++ \

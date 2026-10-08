@@ -20,6 +20,7 @@ sudo zypper dup
 ```bash
 sudo zypper --non-interactive install \
   git \
+  patch \
   cmake \
   gcc \
   gcc-c++ \
@@ -39,6 +40,7 @@ sudo zypper --non-interactive install \
   libvdpau-devel \
   libpulse-devel \
   libcap-devel \
+  libcap-progs \
   libevdev-devel \
   libcurl-devel \
   libminiupnpc-devel \

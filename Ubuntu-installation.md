@@ -36,6 +36,7 @@ sudo apt install -y \
   libvdpau-dev \
   libpulse-dev \
   libcap-dev \
+  libcap2-bin \
   libevdev-dev \
   libcurl4-openssl-dev \
   libminiupnpc-dev \
@@ -64,6 +65,7 @@ sudo apt install -y \
   python3-pyqt6 \
   python3-pyqt6.qtquick \
   libqt6svg6 \
+  qt6-svg-plugins \
   libqt6waylandclient6 \
   qml6-module-qtquick \
   qml6-module-qtquick-controls \
