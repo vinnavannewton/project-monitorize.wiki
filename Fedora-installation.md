@@ -13,13 +13,13 @@ supported Hyprland session.
 
 ### Step 1 — Download the RPM
 
-Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest).
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download `monitorize-<version>-fedora-44-x86_64.rpm`.
 
 ### Step 2 — Install Monitorize
 
 ```bash
 cd ~/Downloads
-sudo dnf install ./monitorize-[0-9]*.fc44.x86_64.rpm
+sudo dnf install ./monitorize-[0-9]*-fedora-44-x86_64.rpm
 ```
 
 ## Encoder drivers

@@ -10,13 +10,13 @@
 
 ### Step 1 — Download the package
 
-Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download the `.pkg.tar.zst` package built for Arch Linux.
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download `monitorize-<version>-archlinux-x86_64.pkg.tar.zst`.
 
 ### Step 2 — Install Monitorize
 
 ```bash
 cd ~/Downloads
-sudo pacman -U ./monitorize-[0-9]*.pkg.tar.zst
+sudo pacman -U ./monitorize-[0-9]*-archlinux-x86_64.pkg.tar.zst
 ```
 
 ### Encoder drivers

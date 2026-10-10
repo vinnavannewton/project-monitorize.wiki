@@ -10,13 +10,13 @@
 
 ### Step 1 — Download the RPM
 
-Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download the RPM built for **openSUSE Tumbleweed x86_64**.
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download `monitorize-<version>-opensuse-tumbleweed-x86_64.rpm` for **openSUSE Tumbleweed x86_64**.
 
 ### Step 2 — Install Monitorize
 
 ```bash
 cd ~/Downloads
-sudo zypper install --allow-unsigned-rpm ./monitorize-[0-9]*.tw.x86_64.rpm
+sudo zypper install --allow-unsigned-rpm ./monitorize-[0-9]*-opensuse-tumbleweed-x86_64.rpm
 ```
 
 ## Encoder drivers

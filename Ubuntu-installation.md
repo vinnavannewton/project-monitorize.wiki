@@ -13,13 +13,21 @@ a supported Hyprland session.
 
 ### Step 1 — Download the DEB
 
-Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download the DEB built for **Ubuntu 26.04 AMD64**.
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download `monitorize-<version>-ubuntu-26.04-amd64.deb` for **Ubuntu 26.04 AMD64**. Choose the package for your Ubuntu version; the Ubuntu 24.04 asset is a separate build.
 
 ### Step 2 — Install Monitorize
 
 ```bash
 cd ~/Downloads
-sudo apt install ./monitorize_[0-9]*_amd64.deb
+sudo apt install ./monitorize-[0-9]*-ubuntu-26.04-amd64.deb
+```
+
+For the separate Ubuntu 24.04 package, use the matching command instead
+(the desktop-version requirements still apply):
+
+```bash
+cd ~/Downloads
+sudo apt install ./monitorize-[0-9]*-ubuntu-24.04-amd64.deb
 ```
 
 ## Encoder drivers
