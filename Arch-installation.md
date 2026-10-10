@@ -1,5 +1,69 @@
 ## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Arch_Linux_%22Crystal%22_icon.svg/330px-Arch_Linux_%22Crystal%22_icon.svg.png" height="28" alt="Arch Linux"> Arch Linux
 
+## Index
+
+- [Method 1: Install the package (Recommended)](#method-1-install-the-package-recommended)
+
+- [Method 2: Install from source (beta)](#method-2-install-from-source-beta)
+
+## Method 1: Install the package (Recommended)
+
+### Step 1 — Download the package
+
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download the `.pkg.tar.zst` package built for Arch Linux.
+
+### Step 2 — Install Monitorize
+
+```bash
+cd ~/Downloads
+sudo pacman -U ./monitorize-[0-9]*.pkg.tar.zst
+```
+
+### Encoder drivers
+
+AMD uses Mesa VA-API, Intel uses the Intel media VA-API driver, and NVIDIA requires its proprietary driver for NVENC. Monitorize can use Sunshine's software encoder when hardware encoding is unavailable.
+
+## Desktop-specific setup
+
+### KDE Plasma:
+
+KDE support requires Plasma 6.7 and above
+
+```bash
+sudo pacman -S --needed kscreen
+```
+
+---
+
+### GNOME:
+
+GNOME support requires GNOME 50+
+
+No extra packages needed. However, you **must** disable Mutter hardware cursor rendering so the cursor is visible on the virtual monitor stream.
+
+Open `/etc/environment` and add this line at the bottom:
+
+```bash
+MUTTER_DEBUG_DISABLE_HW_CURSORS=1
+```
+
+Log out and back in for the change to take effect.
+
+---
+
+### Hyprland:
+
+```bash
+sudo pacman -S --needed \
+  xdg-desktop-portal \
+  xdg-desktop-portal-hyprland \
+  xdg-desktop-portal-gtk
+```
+
+---
+
+## Method 2: Install from source (beta)
+
 ### Step 1 — Install Core Dependencies:
 
 ```bash

@@ -5,11 +5,56 @@ supported Hyprland session.
 
 ## Index
 
-- [Method 1: Install from source (Recommended)](#method-1-install-from-source-recommended)
+- [Method 1: Install the RPM (Recommended)](#method-1-install-the-rpm-recommended)
 
-- [Method 2: Install the RPM (beta)](#method-2-install-the-rpm-beta)
+- [Method 2: Install from source (beta)](#method-2-install-from-source-beta)
 
-## Method 1: Install from source (Recommended)
+## Method 1: Install the RPM (Recommended)
+
+### Step 1 — Download the RPM
+
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest).
+
+### Step 2 — Install Monitorize
+
+```bash
+cd ~/Downloads
+sudo dnf install ./monitorize-[0-9]*.fc44.x86_64.rpm
+```
+
+## Encoder drivers
+
+Make sure encoders are properly installed in your system, AMD uses Mesa VA-API, Intel uses the Intel media VA-API driver, and NVIDIA
+requires its proprietary driver for NVENC. Software encoding is available as a slower fallback.
+
+## Desktop-specific setup
+
+### KDE Plasma 6.7+
+
+```bash
+sudo dnf install -y kscreen
+```
+
+### GNOME 50+
+
+Disable Mutter hardware cursor rendering so the cursor remains visible in the
+virtual-monitor stream:
+
+```bash
+sudo sh -c 'touch /etc/environment &&
+  sed -i "/^MUTTER_DEBUG_DISABLE_HW_CURSORS=/d" /etc/environment &&
+  printf "%s\n" "MUTTER_DEBUG_DISABLE_HW_CURSORS=1" >> /etc/environment'
+```
+
+### Hyprland
+
+```bash
+sudo dnf install -y \
+  xdg-desktop-portal-hyprland \
+  xdg-desktop-portal-gtk
+```
+
+## Method 2: Install from source (beta)
 
 ### Step 1 — Enable RPM Fusion
 
@@ -176,48 +221,3 @@ cd linux/scripts
 
 Make sure encoders are properly installed in your system, AMD uses Mesa VA-API, Intel uses the Intel media VA-API driver, and NVIDIA
 requires its proprietary driver for NVENC. Software encoding is available as a slower fallback.
-
-## Method 2: Install the RPM (beta)
-
-### Step 1 — Download the RPM
-
-Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest).
-
-### Step 2 — Install Monitorize
-
-```bash
-cd ~/Downloads
-sudo dnf install ./monitorize-[0-9]*.fc44.x86_64.rpm
-```
-
-## Encoder drivers
-
-Make sure encoders are properly installed in your system, AMD uses Mesa VA-API, Intel uses the Intel media VA-API driver, and NVIDIA
-requires its proprietary driver for NVENC. Software encoding is available as a slower fallback.
-
-## Desktop-specific setup
-
-### KDE Plasma 6.7+
-
-```bash
-sudo dnf install -y kscreen
-```
-
-### GNOME 50+
-
-Disable Mutter hardware cursor rendering so the cursor remains visible in the
-virtual-monitor stream:
-
-```bash
-sudo sh -c 'touch /etc/environment &&
-  sed -i "/^MUTTER_DEBUG_DISABLE_HW_CURSORS=/d" /etc/environment &&
-  printf "%s\n" "MUTTER_DEBUG_DISABLE_HW_CURSORS=1" >> /etc/environment'
-```
-
-### Hyprland
-
-```bash
-sudo dnf install -y \
-  xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk
-```

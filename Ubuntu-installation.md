@@ -5,11 +5,60 @@ a supported Hyprland session.
 
 ## Index
 
-- [Method 1: Install from source (Recommended)](#method-1-install-from-source-recommended)
+- [Method 1: Install the DEB (Recommended)](#method-1-install-the-deb-recommended)
 
-- [Method 2: Install the DEB (beta)](#method-2-install-the-deb-beta)
+- [Method 2: Install from source (beta)](#method-2-install-from-source-beta)
 
-## Method 1: Install from source (Recommended)
+## Method 1: Install the DEB (Recommended)
+
+### Step 1 — Download the DEB
+
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download the DEB built for **Ubuntu 26.04 AMD64**.
+
+### Step 2 — Install Monitorize
+
+```bash
+cd ~/Downloads
+sudo apt install ./monitorize_[0-9]*_amd64.deb
+```
+
+## Encoder drivers
+
+Make sure an encoder is available: AMD uses Mesa VA-API, Intel uses the Intel
+media VA-API driver, and NVIDIA requires its proprietary driver for NVENC.
+Software encoding is available as a slower fallback.
+
+## Desktop-specific setup
+
+### KDE Plasma 6.7+
+
+```bash
+sudo apt install -y kscreen
+```
+
+### GNOME 50+
+
+Disable Mutter hardware cursor rendering so the cursor remains visible in the
+virtual-monitor stream:
+
+```bash
+sudo sh -c 'touch /etc/environment &&
+  sed -i "/^MUTTER_DEBUG_DISABLE_HW_CURSORS=/d" /etc/environment &&
+  printf "%s\\n" "MUTTER_DEBUG_DISABLE_HW_CURSORS=1" >> /etc/environment'
+```
+
+### Hyprland
+
+```bash
+sudo apt install -y \
+  xdg-desktop-portal \
+  xdg-desktop-portal-hyprland \
+  xdg-desktop-portal-gtk
+```
+
+###
+
+## Method 2: Install from source (beta)
 
 ### Step 1 — Install Core Dependencies:
 
@@ -191,52 +240,3 @@ cd linux/scripts
 Make sure an encoder is available: AMD uses Mesa VA-API, Intel uses the Intel
 media VA-API driver, and NVIDIA requires its proprietary driver for NVENC.
 Software encoding is available as a slower fallback.
-
-## Method 2: Install the DEB (beta)
-
-### Step 1 — Download the DEB
-
-Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download the DEB built for **Ubuntu 26.04 AMD64**.
-
-### Step 2 — Install Monitorize
-
-```bash
-cd ~/Downloads
-sudo apt install ./monitorize_[0-9]*_amd64.deb
-```
-
-## Encoder drivers
-
-Make sure an encoder is available: AMD uses Mesa VA-API, Intel uses the Intel
-media VA-API driver, and NVIDIA requires its proprietary driver for NVENC.
-Software encoding is available as a slower fallback.
-
-## Desktop-specific setup
-
-### KDE Plasma 6.7+
-
-```bash
-sudo apt install -y kscreen
-```
-
-### GNOME 50+
-
-Disable Mutter hardware cursor rendering so the cursor remains visible in the
-virtual-monitor stream:
-
-```bash
-sudo sh -c 'touch /etc/environment &&
-  sed -i "/^MUTTER_DEBUG_DISABLE_HW_CURSORS=/d" /etc/environment &&
-  printf "%s\\n" "MUTTER_DEBUG_DISABLE_HW_CURSORS=1" >> /etc/environment'
-```
-
-### Hyprland
-
-```bash
-sudo apt install -y \
-  xdg-desktop-portal \
-  xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk
-```
-
-### 
