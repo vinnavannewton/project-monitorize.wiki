@@ -16,15 +16,12 @@ a supported Hyprland session.
 Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download `monitorize-<version>-ubuntu-26.04-amd64.deb` for **Ubuntu 26.04 AMD64** or `monitorize-<version>-ubuntu-24.04-amd64.deb'. Choose the package for your Ubuntu version.
 
 ### Step 2 — Install Monitorize
-
+For ubuntu 26.04
 ```bash
 cd ~/Downloads
 sudo apt install ./monitorize-[0-9]*-ubuntu-26.04-amd64.deb
 ```
-
-For the separate Ubuntu 24.04 package, use the matching command instead
-(the desktop-version requirements still apply):
-
+For ubuntu 24.04
 ```bash
 cd ~/Downloads
 sudo apt install ./monitorize-[0-9]*-ubuntu-24.04-amd64.deb
