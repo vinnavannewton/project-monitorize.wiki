@@ -4,7 +4,7 @@
 
 - [Method 1: Install the package (Recommended)](#method-1-install-the-package-recommended)
 
-- [Method 2: Install from source](#method-2-install-from-source-beta)
+- [Method 2: Install from source](#method-2-install-from-source)
 
 ## Method 1: Install the package (Recommended)
 
