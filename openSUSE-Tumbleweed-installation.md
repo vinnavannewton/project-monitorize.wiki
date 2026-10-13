@@ -4,7 +4,7 @@
 
 - [Method 1: Install the RPM (Recommended)](#method-1-install-the-rpm-recommended)
 
-- [Method 2: Install from source (beta)](#method-2-install-from-source-beta)
+- [Method 2: Install from source](#method-2-install-from-source)
 
 ## Method 1: Install the RPM (Recommended)
 
@@ -53,7 +53,7 @@ sudo zypper --non-interactive install \
   xdg-desktop-portal-gtk
 ```
 
-## Method 2: Install from source (beta)
+## Method 2: Install from source
 
 ### Step 1 — Update Tumbleweed
 
