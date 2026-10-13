@@ -4,7 +4,7 @@
 
 - [Method 1: Install the package (Recommended)](#method-1-install-the-package-recommended)
 
-- [Method 2: Install from source (beta)](#method-2-install-from-source-beta)
+- [Method 2: Install from source](#method-2-install-from-source-beta)
 
 ## Method 1: Install the package (Recommended)
 
@@ -62,7 +62,7 @@ sudo pacman -S --needed \
 
 ---
 
-## Method 2: Install from source (beta)
+## Method 2: Install from source
 
 ### Step 1 — Install Core Dependencies:
 
