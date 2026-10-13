@@ -7,7 +7,7 @@ a supported Hyprland session.
 
 - [Method 1: Install the DEB (Recommended)](#method-1-install-the-deb-recommended)
 
-- [Method 2: Install from source (beta)](#method-2-install-from-source-beta)
+- [Method 2: Install from source](#method-2-install-from-source)
 
 ## Method 1: Install the DEB (Recommended)
 
@@ -66,7 +66,7 @@ sudo apt install -y \
 
 ###
 
-## Method 2: Install from source (beta)
+## Method 2: Install from source
 
 ### Step 1 — Install Core Dependencies:
 
