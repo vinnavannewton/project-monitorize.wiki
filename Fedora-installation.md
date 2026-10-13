@@ -54,7 +54,7 @@ sudo dnf install -y \
   xdg-desktop-portal-gtk
 ```
 
-## Method 2: Install from source (beta)
+## Method 2: Install from source
 
 ### Step 1 — Enable RPM Fusion
 
