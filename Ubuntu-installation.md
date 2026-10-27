@@ -9,6 +9,8 @@ a supported Hyprland session.
 
 - [Method 2: Install from source](#method-2-install-from-source)
 
+- [Remote login at boot (optional)](#remote-login-at-boot-optional)
+
 ## Method 1: Install the DEB (Recommended)
 
 ### Step 1 — Download the DEB
@@ -77,6 +79,7 @@ sudo apt install -y \
   npm \
   pkg-config \
   git \
+  less \
   libssl-dev \
   libopus-dev \
   libpipewire-0.3-dev \
@@ -215,6 +218,29 @@ sudo apt install -y \
 ```
 
 ---
+
+### Remote login at boot (optional)
+
+Install [Monitorize VKMS 0.3.0+](https://github.com/vinnavannewton/monitorize-vkms#prerequisites) first, following its prerequisites and installation steps.
+
+Complete the Monitorize installation below, then disable **Start at boot** if already enabled and quit Monitorize, including its tray icon. Run from your `project-monitorize` folder:
+
+```bash
+sudo systemctl stop monitorize-vkms.service
+
+monitorize_stage="/tmp/monitorize-remote-login-$(date +%s)"
+
+python3 scripts/stage-remote-login.py \
+  --output "$monitorize_stage" \
+  --sunshine "$PWD/external/sunshine/build/sunshine" \
+  --assets "$PWD/external/sunshine/build/assets"
+
+sudo python3 scripts/install-remote-login-assets.py --stage "$monitorize_stage"
+```
+
+Open Monitorize. Select **VKMS** and **KMS** or **Monitorize Auto** capture. In **Settings → General**, enable **Start Monitorize after login → Start at boot** and authorize setup. Reboot to test login-screen streaming.
+
+GDM and SDDM support is experimental.
 
 ### Step 5 — Clone and install
 
