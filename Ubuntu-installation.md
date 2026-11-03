@@ -86,6 +86,7 @@ sudo apt install -y \
   libglib2.0-dev \
   libwayland-dev \
   wayland-protocols \
+  wlr-randr \
   libgbm-dev \
   libdrm-dev \
   libva-dev \

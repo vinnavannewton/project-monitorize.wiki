@@ -83,6 +83,7 @@ sudo pacman -S --needed \
   glib2 \
   wayland \
   wayland-protocols \
+  wlr-randr \
   mesa \
   libdrm \
   libva \
