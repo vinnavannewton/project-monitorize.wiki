@@ -77,6 +77,7 @@ sudo zypper --non-interactive install \
   nodejs \
   npm \
   pkgconf-pkg-config \
+  openssl \
   libopenssl-devel \
   libopus-devel \
   pipewire-devel \

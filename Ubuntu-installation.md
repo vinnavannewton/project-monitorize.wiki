@@ -97,6 +97,7 @@ sudo apt install -y \
   libcap-dev \
   libcap2-bin \
   libevdev-dev \
+  openssl \
   libcurl4-openssl-dev \
   libminiupnpc-dev \
   libboost-all-dev \

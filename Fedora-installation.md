@@ -77,6 +77,7 @@ sudo dnf install -y --skip-unavailable \
   nodejs \
   npm \
   pkgconf-pkg-config \
+  openssl \
   openssl-devel \
   opus-devel \
   pipewire-devel \
