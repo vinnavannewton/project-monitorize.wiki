@@ -84,6 +84,7 @@ sudo pacman -S --needed \
   wayland \
   wayland-protocols \
   wlr-randr \
+  xorg-xrandr \
   mesa \
   libdrm \
   libva \

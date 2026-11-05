@@ -85,6 +85,7 @@ sudo dnf install -y --skip-unavailable \
   wayland-utils \
   wayland-protocols-devel \
   wlr-randr \
+  xrandr \
   mesa-libgbm-devel \
   libdrm-devel \
   libva-devel \

@@ -87,6 +87,7 @@ sudo apt install -y \
   libwayland-dev \
   wayland-protocols \
   wlr-randr \
+  x11-xserver-utils \
   libgbm-dev \
   libdrm-dev \
   libva-dev \

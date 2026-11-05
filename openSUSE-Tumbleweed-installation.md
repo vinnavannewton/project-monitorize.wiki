@@ -84,6 +84,7 @@ sudo zypper --non-interactive install \
   wayland-devel \
   wayland-protocols-devel \
   wlr-randr \
+  xrandr \
   libgbm-devel \
   libdrm-devel \
   libva-devel \
