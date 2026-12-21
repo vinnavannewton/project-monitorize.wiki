@@ -6,3 +6,7 @@ Monitorize auto capture mode:
 | Hyprland | WLR | KMS |
 | Niri | - | KMS |
 | Cinnamon X11 | - | X11 |
+
+## Login-screen startup
+
+- **Omarchy:** Unsupported (mandatory LUKS encryption + auto-login). Use **Start after sign-in**.
