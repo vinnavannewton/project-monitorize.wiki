@@ -2,13 +2,36 @@
 
 ## Index
 
-- [Method 1: Install the package (Recommended)](#method-1-install-the-package-recommended)
+- [Method 1: Install from Open Build Service (Recommended)](#method-1-install-from-open-build-service-recommended)
 
-- [Method 2: Install from source](#method-2-install-from-source)
+- [Method 2: Install the package](#method-2-install-the-package)
+
+- [Method 3: Install from source](#method-3-install-from-source)
 
 - [Remote login at boot (optional)](#remote-login-at-boot-optional)
 
-## Method 1: Install the package (Recommended)
+## Method 1: Install from Open Build Service (Recommended)
+
+OBS provides automatic package updates and includes NVIDIA NVENC hardware encoding (`SUNSHINE_ENABLE_CUDA=OFF`). For full CUDA support, use Method 2.
+
+### Step 1 — Add the repository and signing key
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:/vinnavan:/monitorize/Arch_Extra/x86_64/home_vinnavan_monitorize_Arch_Extra.key -o /tmp/monitorize-obs.key && \
+  sudo pacman-key --add /tmp/monitorize-obs.key && \
+  sudo pacman-key --lsign-key "$(gpg --show-keys --with-colons /tmp/monitorize-obs.key | awk -F: '$1 == "fpr" {print $10; exit}')" && \
+  rm -f /tmp/monitorize-obs.key && \
+  { grep -qxF '[home_vinnavan_monitorize_Arch_Extra]' /etc/pacman.conf || \
+    printf '\n[home_vinnavan_monitorize_Arch_Extra]\nSigLevel = Required DatabaseOptional\nServer = https://download.opensuse.org/repositories/home:/vinnavan:/monitorize/Arch_Extra/$arch\n' | sudo tee -a /etc/pacman.conf >/dev/null; }
+```
+
+### Step 2 — Install Monitorize
+
+```bash
+sudo pacman -Syu monitorize
+```
+
+## Method 2: Install the package
 
 ### Step 1 — Download the package
 
@@ -64,7 +87,7 @@ sudo pacman -S --needed \
 
 ---
 
-## Method 2: Install from source
+## Method 3: Install from source
 
 ### Step 1 — Install Core Dependencies:
 

@@ -1,21 +1,42 @@
 ## Ubuntu (APT)
 
-Monitorize supports **Ubuntu 26.04 AMD64** with KDE Plasma 6.7+, GNOME 50+, or
+Monitorize supports **Ubuntu 26.04 and Ubuntu 24.04 AMD64** with KDE Plasma 6.7+, GNOME 50+, or
 a supported Hyprland session.
 
 ## Index
 
-- [Method 1: Install the DEB (Recommended)](#method-1-install-the-deb-recommended)
+- [Method 1: Install from Open Build Service (Recommended)](#method-1-install-from-open-build-service-recommended)
 
-- [Method 2: Install from source](#method-2-install-from-source)
+- [Method 2: Install the DEB](#method-2-install-the-deb)
+
+- [Method 3: Install from source](#method-3-install-from-source)
 
 - [Remote login at boot (optional)](#remote-login-at-boot-optional)
 
-## Method 1: Install the DEB (Recommended)
+## Method 1: Install from Open Build Service (Recommended)
+
+Works on Ubuntu 26.04 and Ubuntu 24.04. OBS provides automatic package updates and includes NVIDIA NVENC hardware encoding (`SUNSHINE_ENABLE_CUDA=OFF`). For full CUDA support, use Method 2.
+
+### Step 1 — Add the repository and signing key
+
+```bash
+(set -eo pipefail; . /etc/os-release && \
+  sudo install -d -m 0755 /etc/apt/keyrings && \
+  curl -fsSL "https://download.opensuse.org/repositories/home:/vinnavan:/monitorize/xUbuntu_${VERSION_ID}/Release.key" | sudo gpg --dearmor --yes -o /etc/apt/keyrings/monitorize-obs.gpg && \
+  echo "deb [signed-by=/etc/apt/keyrings/monitorize-obs.gpg] https://download.opensuse.org/repositories/home:/vinnavan:/monitorize/xUbuntu_${VERSION_ID}/ /" | sudo tee /etc/apt/sources.list.d/monitorize-obs.list >/dev/null)
+```
+
+### Step 2 — Install Monitorize
+
+```bash
+sudo apt update && sudo apt install monitorize
+```
+
+## Method 2: Install the DEB
 
 ### Step 1 — Download the DEB
 
-Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download `monitorize-<version>-ubuntu-26.04-amd64.deb` for **Ubuntu 26.04 AMD64** or `monitorize-<version>-ubuntu-24.04-amd64.deb'. Choose the package for your Ubuntu version.
+Open the [latest Monitorize release](https://github.com/vinnavannewton/project-monitorize/releases/latest) and download `monitorize-<version>-ubuntu-26.04-amd64.deb` for **Ubuntu 26.04 AMD64** or `monitorize-<version>-ubuntu-24.04-amd64.deb`. Choose the package for your Ubuntu version.
 
 ### Step 2 — Install Monitorize
 For ubuntu 26.04
@@ -63,9 +84,7 @@ sudo apt install -y \
   xdg-desktop-portal-gtk
 ```
 
-###
-
-## Method 2: Install from source
+## Method 3: Install from source
 
 ### Step 1 — Install Core Dependencies:
 

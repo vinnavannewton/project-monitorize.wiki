@@ -2,13 +2,33 @@
 
 ## Index
 
-- [Method 1: Install the RPM (Recommended)](#method-1-install-the-rpm-recommended)
+- [Method 1: Install from Open Build Service (Recommended)](#method-1-install-from-open-build-service-recommended)
 
-- [Method 2: Install from source](#method-2-install-from-source)
+- [Method 2: Install the RPM](#method-2-install-the-rpm)
+
+- [Method 3: Install from source](#method-3-install-from-source)
 
 - [Remote login at boot (optional)](#remote-login-at-boot-optional)
 
-## Method 1: Install the RPM (Recommended)
+## Method 1: Install from Open Build Service (Recommended)
+
+OBS provides automatic package updates and includes NVIDIA NVENC hardware encoding (`SUNSHINE_ENABLE_CUDA=OFF`). For full CUDA support, use Method 2.
+
+### Step 1 — Add the repository and signing key
+
+```bash
+(sudo zypper lr home_vinnavan_monitorize >/dev/null 2>&1 || \
+  sudo zypper addrepo --refresh https://download.opensuse.org/repositories/home:/vinnavan:/monitorize/openSUSE_Tumbleweed/home:vinnavan:monitorize.repo) && \
+  sudo zypper --gpg-auto-import-keys refresh home_vinnavan_monitorize
+```
+
+### Step 2 — Install Monitorize
+
+```bash
+sudo zypper install monitorize
+```
+
+## Method 2: Install the RPM
 
 ### Step 1 — Download the RPM
 
@@ -55,7 +75,7 @@ sudo zypper --non-interactive install \
   xdg-desktop-portal-gtk
 ```
 
-## Method 2: Install from source
+## Method 3: Install from source
 
 ### Step 1 — Update Tumbleweed
 

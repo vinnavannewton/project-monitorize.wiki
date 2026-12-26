@@ -1,17 +1,35 @@
 ## <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Fedora_icon_(2021).svg/960px-Fedora_icon_(2021).svg.png" height="28" alt="Fedora"> Fedora
 
-Monitorize supports Fedora 44 x86_64 with KDE Plasma 6.7+, GNOME 50+, or a
+Monitorize supports Fedora 44 and Fedora 45 x86_64 with KDE Plasma 6.7+, GNOME 50+, or a
 supported Hyprland session.
 
 ## Index
 
-- [Method 1: Install the RPM (Recommended)](#method-1-install-the-rpm-recommended)
+- [Method 1: Install from Open Build Service (Recommended)](#method-1-install-from-open-build-service-recommended)
 
-- [Method 2: Install from source](#method-2-install-from-source)
+- [Method 2: Install the RPM](#method-2-install-the-rpm)
+
+- [Method 3: Install from source](#method-3-install-from-source)
 
 - [Remote login at boot (optional)](#remote-login-at-boot-optional)
 
-## Method 1: Install the RPM (Recommended)
+## Method 1: Install from Open Build Service (Recommended)
+
+OBS provides automatic package updates and includes NVIDIA NVENC hardware encoding (`SUNSHINE_ENABLE_CUDA=OFF`). For full CUDA support, use Method 2.
+
+### Step 1 — Add the repository
+
+```bash
+sudo dnf config-manager addrepo --overwrite --from-repofile="https://download.opensuse.org/repositories/home:/vinnavan:/monitorize/Fedora_$(rpm -E %fedora)/home:vinnavan:monitorize.repo"
+```
+
+### Step 2 — Install Monitorize
+
+```bash
+sudo dnf install monitorize
+```
+
+## Method 2: Install the RPM
 
 ### Step 1 — Download the RPM
 
@@ -56,7 +74,7 @@ sudo dnf install -y \
   xdg-desktop-portal-gtk
 ```
 
-## Method 2: Install from source
+## Method 3: Install from source
 
 ### Step 1 — Enable RPM Fusion
 
